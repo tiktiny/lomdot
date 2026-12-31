@@ -8,7 +8,7 @@ window.lomdotBalance=who=>+get('lomdot-coins-'+who,0)||0;
 window.lomdotToday=who=>{const d=get('lomdot-day-'+who,{});return d.date===today()?d.n:0};
 /* חישוב: מעל 70 מרוויחים (100 = הכול), מתחת ל-70 מפסידים. כל שיעור נוסף באותו יום מגדיל את הרווח */
 /* יומן לימוד: כל שיעור שהסתיים נרשם, ונשלח לדוח כשיש רשת */
-window.LOMDOT_REPORT_URL='';
+window.LOMDOT_REPORT_URL='https://script.google.com/macros/s/AKfycbxxhuIyBKBZneQFn8Y-E0lbe_MlEQq9LBH4ue6TpsB4BclwhuXCO2N98SY574IrjnVq/exec';
 const flush=()=>{const url=window.LOMDOT_REPORT_URL;if(!url||!navigator.onLine)return;const box=get('lomdot-outbox',[]);if(!box.length)return;
   fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(box)}).then(()=>put('lomdot-outbox',[])).catch(()=>{})};
 addEventListener('online',flush);setTimeout(flush,3000);

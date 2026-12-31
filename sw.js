@@ -1,5 +1,5 @@
 /* עבודה בלי אינטרנט: שומר את כל הלומדות בטאבלט, ומתעדכן כשיש רשת */
-const CACHE='lomdot-v3';
+const CACHE='lomdot-v4';
 const FILES=['./','index.html','kids.js','coins.js','manifest.json','icon192.png','icon512.png',
  'english/','english/index.html','math/','math/index.html','hebrew/','hebrew/index.html','hebrew/stories.js','abc/','abc/index.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
