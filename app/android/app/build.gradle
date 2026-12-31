@@ -1,5 +1,7 @@
 apply plugin: 'com.android.application'
 
+def lomdotRun = System.getenv("GITHUB_RUN_NUMBER") ?: "1"
+
 android {
     namespace "io.github.tiktiny.lomdot"
     compileSdk rootProject.ext.compileSdkVersion
@@ -7,8 +9,8 @@ android {
         applicationId "io.github.tiktiny.lomdot"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
-        versionName "1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+        versionCode lomdotRun.toInteger()
+        versionName "1.${lomdotRun}"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
