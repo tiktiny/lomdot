@@ -150,5 +150,9 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 home();
 }
 </script>
+<script>
+/* מצב ילדים: מונע יציאה מהלומדות בכפתור חזור */
+(function(){try{if(localStorage.getItem('lomdot-kidmode')!=='1')return;history.pushState({k:1},'',location.href);addEventListener('popstate',function(){history.pushState({k:1},'',location.href)})}catch(e){}})();
+</script>
 </body>
 </html>

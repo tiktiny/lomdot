@@ -39,6 +39,16 @@ h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 8px;font-weight:80
 @keyframes clapL{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-46deg)}}
 @keyframes clapR{0%,100%{transform:rotate(28deg)}50%{transform:rotate(46deg)}}
 .log{margin:18px auto 0;max-width:640px;text-align:center;background:#eef4ff;border:2px solid #cfdcf5;border-radius:16px;padding:10px 14px;font-weight:600;color:#2a3d66}
+.kidbtn{position:fixed;top:10px;left:10px;z-index:50;background:#fff;color:#1b2440;border-radius:14px;padding:8px 14px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.15);min-height:44px}
+.kidbtn.on{background:#1b2440;color:#fff}
+#pin{position:fixed;inset:0;z-index:90;background:rgba(20,25,45,.6);display:grid;place-items:center;padding:16px}
+#pin .box{background:#fff;border-radius:24px;padding:20px;width:min(340px,100%);text-align:center}
+#pin h3{margin:0 0 4px;font-size:22px}#pin p{margin:0 0 10px;color:var(--mute);font-size:15px}
+#pin .dots{display:flex;justify-content:center;gap:12px;margin:10px 0 14px;direction:ltr}
+#pin .dots i{width:18px;height:18px;border-radius:50%;border:2px solid #9aa6bd}#pin .dots i.f{background:#1b2440;border-color:#1b2440}
+#pin .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr}
+#pin .keys button{min-height:58px;border-radius:16px;background:#f2f4f8;font-size:26px;font-weight:700}
+#pin .err{color:#c1121f;min-height:22px;font-weight:700}
 .cheerbub{display:inline-block;background:#fff8e3;border:2px solid #ffe2a0;border-radius:16px;padding:4px 12px;font-weight:700;margin-bottom:6px}
 .me{display:flex;align-items:flex-end;gap:18px}
 .me .kid{height:clamp(110px,18vw,160px);flex:none}
@@ -68,6 +78,7 @@ a.card:hover{transform:translateY(-3px)}
 </head>
 <body>
 <div id="app"></div>
+<button class="kidbtn" id="kidbtn" type="button"></button>
 <script src="kids.js"></script>
 <script src="coins.js"></script>
 <script>
@@ -109,6 +120,38 @@ function subjects(k){
   <div class="me">${kid(k,{cls:'wave'})}<div><h1>היי ${n}! 👋</h1><p>מה לומדים היום?</p><p style="margin-top:8px">${coinTag(k)}</p></div></div></div></section>
   <section class="band"><div class="wrap"><div class="grid">${cards}</div><p class="foot">אפשר לחזור לכל מקצוע מתי שרוצים. הכוכבים נשמרים במכשיר הזה.</p></div></section>`;
 }
+/* מצב ילדים: נעילה ללומדה בלבד. יוצאים רק עם קוד הורים */
+const sha=async t=>{try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lomdot:'+t));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'p'+t}};
+const kidOn=()=>get('lomdot-kidmode')==='1';
+const kb=document.getElementById('kidbtn');
+const drawKid=()=>{kb.textContent=kidOn()?'🔒 מצב ילדים – יציאה עם קוד':'🔒 מצב ילדים';kb.classList.toggle('on',kidOn())};
+function pinPad(title,sub,done){
+  let v='';const el=document.createElement('div');el.id='pin';
+  const draw=(err='')=>{el.innerHTML=`<div class="box" role="dialog" aria-label="${title}"><h3>${title}</h3><p>${sub}</p><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<v.length?'f':''}"></i>`).join('')}</div><div class="err">${err}</div>
+   <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-x="1" style="font-size:17px">ביטול</button><button data-k="0">0</button><button data-d="1" style="font-size:20px">⌫</button></div></div>`};
+  draw();document.body.appendChild(el);
+  el.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.x){el.remove();return}
+    if(b.dataset.d){v=v.slice(0,-1);return draw()}
+    if(b.dataset.k&&v.length<4){v+=b.dataset.k;draw();if(v.length===4){const r=await done(v);if(r===true)el.remove();else{v='';draw(r||'הקוד לא נכון')}}}};
+}
+function lockBack(){if(!kidOn())return;history.pushState({k:1},'',location.href)}
+addEventListener('popstate',()=>{if(kidOn())lockBack()});
+kb.onclick=()=>{
+  if(!kidOn()){
+    const saved=get('lomdot-pin');
+    const turnOn=()=>{set('lomdot-kidmode','1');drawKid();lockBack();try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}};
+    if(!saved){let first='';
+      pinPad('קוד הורים חדש','בוחרים קוד של 4 ספרות. רק איתו אפשר לצאת ממצב ילדים.',async c=>{
+        if(!first){first=c;document.querySelector('#pin p').textContent='מקלידים שוב את אותו קוד, לאישור.';return 'מקלידים שוב את הקוד'}
+        if(c!==first){first='';return 'הקודים לא זהים. מתחילים מחדש'}
+        set('lomdot-pin',await sha(c));turnOn();return true});
+    }else turnOn();
+  }else{
+    pinPad('יציאה ממצב ילדים','מקלידים את קוד ההורים.',async c=>{if(await sha(c)===get('lomdot-pin')){set('lomdot-kidmode','0');drawKid();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}return true}return 'הקוד לא נכון'});
+  }
+};
+drawKid();lockBack();
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.who)return subjects(b.dataset.who);
   if(b.dataset.back)return who();});
