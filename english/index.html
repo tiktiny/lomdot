@@ -23,6 +23,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .hero h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
 .hero p{margin:0;font-size:18px;max-width:560px;opacity:.95}
 .toall{display:inline-block;color:#fff;background:rgba(255,255,255,.2);border-radius:12px;padding:6px 12px;text-decoration:none;font-weight:500;font-size:15px;margin-bottom:10px}
+.toprow{display:flex;gap:8px;flex-wrap:wrap}
+button.toall{font:inherit;font-size:15px;cursor:pointer}
+.who{padding-bottom:clamp(28px,5vw,56px)}
+.who .wrap1{position:relative;max-width:1000px;margin:0 auto;text-align:center}
+.who .toall{float:right}.who h1{clear:both;padding-top:10px}
+.whogrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px;align-items:end}
+@media(max-width:700px){.whogrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.whob{background:#fff;color:var(--ink);border-radius:24px;padding:16px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 6px 0 rgba(0,0,0,.15);transition:transform .15s;min-height:44px}
+.whob:hover{transform:translateY(-4px)}
+.whob.last{outline:4px solid var(--sun)}
+.whob .kid{height:clamp(120px,22vw,190px)}
+.whob b{font-size:24px}.whob span{font-size:15px;color:var(--mute)}
 .hero .hi{font-size:22px;font-weight:700;opacity:1;margin-bottom:6px}
 .sunball{position:absolute;left:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 60% 60%,#ffe27a,var(--sun));box-shadow:0 0 0 22px rgba(255,214,90,.25)}
 .cloud{position:absolute;background:#fff;border-radius:60px;opacity:.9}
@@ -109,6 +121,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .spell{font-size:clamp(28px,6vw,40px);font-weight:700;text-align:center;width:min(100%,420px);padding:10px 14px;border:3px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);direction:ltr}
 .spell:focus{border-color:var(--sky);outline:none}
 .hint{font-size:28px;letter-spacing:6px;color:var(--mute);margin-top:10px;min-height:42px}
+.coin{font-size:24px;font-weight:800;color:#b07d00;margin:6px 0}
 .done .stars{font-size:64px;color:var(--sun);letter-spacing:6px}
 .done .stars s{color:#d4dbe8;text-decoration:none}
 .done .kids{margin:4px 0 10px}
@@ -121,19 +134,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 </head>
 <body>
 <div id="app"></div>
-
+<script src="../coins.js"></script>
 <script>
 {
 const SKIRT='<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="14" width="40" height="12" rx="3" fill="#2c4f9e"/><path d="M30 26 L70 26 L86 90 Q50 98 14 90 Z" fill="#3e6fd6"/><path d="M50 26 L50 92 M40 26 L32 91 M60 26 L68 91" stroke="#2c4f9e" stroke-width="3" fill="none"/></svg>';
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 
 /* הדמויות: טליה (הלומדת), הודיה, נויה והאח הקטן */
-const ME='טליה';
+let WHO='talia',ME='טליה',F=1;
+const G=(f,m)=>F?f:m;
+const ORDER=['hodaya','talia','noya','boy'];
+const others=()=>ORDER.filter(k=>k!==WHO);
 const KIDS={
- hodaya:{name:'הודיה',h:190,hair:'#c99d5e',hairD:'#a47a3c',eye:'#3f7fc4',top:'#c3daf4',topD:'#8fb1dc',skirt:'#27355f',skirtD:'#18223f',shoe:'#e9e4dc',pony:1,collar:1},
- talia:{name:'טליה',h:176,hair:'#7a5233',hairD:'#5a3b22',eye:'#5b3a1f',top:'#fff4e6',topD:'#e2cfb6',skirt:'#eda9ca',skirtD:'#cf86aa',shoe:'#f4c6d8',pony:1},
- noya:{name:'נויה',h:156,hair:'#4a3222',hairD:'#30201a',eye:'#3a2414',top:'roses',topD:'#dccbbb',skirt:'#a9c8e6',skirtD:'#7fa6cf',shoe:'#f3a9c0',bun:1},
- boy:{name:'דויד',h:124,hair:'#efcb80',hairD:'#cfa65b',eye:'#5f86a8',top:'#e2453c',topD:'#b52f28',shoe:'#3a3f4a',boy:1}
+ hodaya:{name:'הודיה',en:'Hodaya',f:1,age:4,h:190,hair:'#c99d5e',hairD:'#a47a3c',eye:'#3f7fc4',top:'#c3daf4',topD:'#8fb1dc',skirt:'#27355f',skirtD:'#18223f',shoe:'#e9e4dc',pony:1,collar:1},
+ talia:{name:'טליה',en:'Talia',f:1,age:3,h:176,hair:'#7a5233',hairD:'#5a3b22',eye:'#5b3a1f',top:'#fff4e6',topD:'#e2cfb6',skirt:'#eda9ca',skirtD:'#cf86aa',shoe:'#f4c6d8',pony:1},
+ noya:{name:'נויה',en:'Noya',f:1,age:2,h:156,hair:'#4a3222',hairD:'#30201a',eye:'#3a2414',top:'roses',topD:'#dccbbb',skirt:'#a9c8e6',skirtD:'#7fa6cf',shoe:'#f3a9c0',bun:1},
+ boy:{name:'דויד',en:'David',f:0,age:1,h:124,hair:'#efcb80',hairD:'#cfa65b',eye:'#5f86a8',top:'#e2453c',topD:'#b52f28',shoe:'#3a3f4a',boy:1}
 };
 let kidN=0;
 function kid(id,o={}){
@@ -184,39 +200,76 @@ function kid(id,o={}){
  ${ear}</g></g></svg>`;
 }
 const fig=(id,o={})=>`<figure>${kid(id,o)}<figcaption>${KIDS[id].name}</figcaption></figure>`;
-const crew=(cls)=>`<div class="kids">${fig('hodaya',{cls,d:.3})}${fig('talia',{cls:cls||'wave',d:0})}${fig('noya',{cls,d:.6})}${fig('boy',{cls,d:.9})}</div>`;
-const HELPERS=['hodaya','noya','boy'];
+const crew=(cls)=>`<div class="kids">${ORDER.map((k,i)=>fig(k,{cls:cls||(k===WHO?'wave':''),d:i*.3})).join('')}</div>`;
 
-const L=[
+let L=[
  {t:'המשפחה שלי',c:'#ffe1d6',icon:'👨‍👩‍👧‍👦',
   words:[['family','משפחה','👨‍👩‍👧‍👦'],['mother','אמא','👩'],['father','אבא','👨'],['sister','אחות','k:hodaya'],['brother','אח','k:boy'],['grandmother','סבתא','👵'],['grandfather','סבא','👴'],['baby','תינוק','👶']],
-  sent:[['This is Hodaya.','זאת הודיה.'],['Hodaya is my sister.','הודיה היא האחות שלי.'],['Noya is my little sister.','נויה היא האחות הקטנה שלי.'],['David is my little brother.','דויד הוא האח הקטן שלי.'],['I love my family.','אני אוהבת את המשפחה שלי.']],
+  sent:[],
   snd:{intro:'האות <b class="en">a</b> נשמעת כמו "אַ" קצר, כמו במילה <b class="en">cat</b>.',items:[['cat','cut','cot'],['bag','big','bug'],['hat','hit','hot'],['map','mop','mat'],['fan','fin','fun'],['dad','did','dud']]}},
  {t:'הילקוט שלי',c:'#dceaff',icon:'🎒',
   words:[['bag','ילקוט','🎒'],['book','ספר','📕'],['notebook','מחברת','📓'],['pencil','עיפרון','✏️'],['pen','עט','🖊️'],['ruler','סרגל','📏'],['scissors','מספריים','✂️'],['chair','כיסא','🪑']],
   sent:[['I have a pencil.','יש לי עיפרון.'],['Is it a book?','האם זה ספר?'],['This is my bag.','זה הילקוט שלי.'],['I have a red pen.','יש לי עט אדום.']],
   snd:{intro:'האות <b class="en">i</b> נשמעת כמו "אִ" קצר, כמו במילה <b class="en">pin</b>.',items:[['pin','pan','pen'],['sit','sat','set'],['big','bag','bug'],['lid','lad','led'],['tip','top','tap'],['hit','hat','hot']]}},
  {t:'סדר היום שלי',c:'#fff1c9',icon:'⏰',
-  words:[['wake up','מתעוררת','⏰'],['wash','שוטפת','🧼'],['get dressed','מתלבשת','🪞'],['pray','מתפללת','📖'],['eat breakfast','אוכלת ארוחת בוקר','🥣'],['go to school','הולכת לבית הספר','🏫'],['do homework','מכינה שיעורי בית','📝'],['go to sleep','הולכת לישון','🛏️']],
-  sent:[['I wake up.','אני מתעוררת.'],['I pray in the morning.','אני מתפללת בבוקר.'],['I eat breakfast.','אני אוכלת ארוחת בוקר.'],['I go to school.','אני הולכת לבית הספר.']],
+  words:[['wake up','מתעוררת|מתעורר','⏰'],['wash','שוטפת|שוטף','🧼'],['get dressed','מתלבשת|מתלבש','🪞'],['pray','מתפללת|מתפלל','📖'],['eat breakfast','אוכלת ארוחת בוקר|אוכל ארוחת בוקר','🥣'],['go to school','הולכת לבית הספר|הולך לבית הספר','🏫'],['do homework','מכינה שיעורי בית|מכין שיעורי בית','📝'],['go to sleep','הולכת לישון|הולך לישון','🛏️']],
+  sent:[['I wake up.','אני מתעוררת.|אני מתעורר.'],['I pray in the morning.','אני מתפללת בבוקר.|אני מתפלל בבוקר.'],['I eat breakfast.','אני אוכלת ארוחת בוקר.|אני אוכל ארוחת בוקר.'],['I go to school.','אני הולכת לבית הספר.|אני הולך לבית הספר.']],
   snd:{intro:'האות <b class="en">o</b> נשמעת כמו "אוֹ" קצר, כמו במילה <b class="en">dog</b>.',items:[['hot','hat','hit'],['dog','dig','dug'],['top','tip','tap'],['pot','pit','pat'],['fox','fix','fax'],['cot','cat','cut']]}},
  {t:'בגדים ומזג אוויר',c:'#d9f5e6',icon:'☀️',
   words:[['skirt','חצאית','skirt'],['dress','שמלה','👗'],['shirt','חולצה','👚'],['coat','מעיל','🧥'],['shoes','נעליים','👟'],['hat','כובע','👒'],['sunny','שמשי','☀️'],['rainy','גשום','🌧️'],['cold','קר','🥶'],['hot','חם','🥵']],
-  sent:[['It is cold.','קר.'],['I wear a coat.','אני לובשת מעיל.'],['It is sunny today.','היום שמשי.'],['I wear a long skirt.','אני לובשת חצאית ארוכה.']],
+  sent:[['It is cold.','קר.'],['I wear a coat.','אני לובשת מעיל.|אני לובש מעיל.'],['It is sunny today.','היום שמשי.'],['I wear a long skirt.|I wear a hat.','אני לובשת חצאית ארוכה.|אני חובש כובע.']],
   snd:{intro:'האות <b class="en">e</b> נשמעת כמו "אֶ" (<b class="en">red</b>), והאות <b class="en">u</b> כמו "אַ" עמוק (<b class="en">sun</b>).',items:[['red','rid','rod'],['bed','bad','bid'],['ten','tin','tan'],['cup','cap','cop'],['bug','bag','big'],['nut','not','net']]}},
  {t:'שבת בבית',c:'#ece2ff',icon:'🕯️',
   words:[['candles','נרות','🕯️'],['challah','חלה','🍞'],['grape juice','מיץ ענבים','🍇'],['flowers','פרחים','💐'],['table','שולחן','🍽️'],['song','שיר','🎶'],['synagogue','בית כנסת','🕍'],['guests','אורחים','👭']],
   sent:[['We eat challah.','אנחנו אוכלים חלה.'],['We sing a song.','אנחנו שרים שיר.'],['The flowers are on the table.','הפרחים על השולחן.'],['Shabbat Shalom!','שבת שלום!']],
   snd:{intro:'<b class="en">sh</b> נשמע כמו "ש" (<b class="en">ship</b>), ו-<b class="en">ch</b> נשמע כמו "צ\'" (<b class="en">chip</b>).',items:[['ship','chip','sip'],['shop','chop','top'],['chin','shin','tin'],['chip','ship','hip'],['fish','fit','fix'],['much','mush','mud']]}}
 ];
-const STEPS=[['learn','מילים חדשות'],['listen','הקשבה'],['read','קריאה'],['build','משפטים'],['sound','צלילים'],['spell','כתיבה']];
-const PRAISE=['כל הכבוד, '+ME+'!','מצוין!','יפה מאוד!','נהדר!','איזו אלופה!'];
-const START={learn:'בואי נלמד מילים חדשות!',listen:'תקשיבי טוב...',read:'את קוראת מעולה!',build:'נבנה משפט ביחד',sound:'הקשיבי לצליל',spell:'עכשיו כותבים!'};
+const L4=L;
+const C=c=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="${c}" stroke="#9aa6bd" stroke-width="3"/></svg>`;
+const NUM=n=>`<span style="font-weight:800;color:#2c6fe0;font-size:.8em">${n}</span>`;
+const L1=[
+ {t:'צבעים',c:'#ffe1d6',icon:'🎨',words:[['red','אדום',C('#e53935')],['blue','כחול',C('#1e6fe0')],['yellow','צהוב',C('#ffd23d')],['green','ירוק',C('#2fa84f')],['orange','כתום',C('#ff8a1f')],['pink','ורוד',C('#f48fb1')],['white','לבן',C('#ffffff')],['black','שחור',C('#222')]]},
+ {t:'מספרים מ-1 עד 10',c:'#dceaff',icon:'🔢',words:[['one','אחת',NUM(1)],['two','שתיים',NUM(2)],['three','שלוש',NUM(3)],['four','ארבע',NUM(4)],['five','חמש',NUM(5)],['six','שש',NUM(6)],['seven','שבע',NUM(7)],['eight','שמונה',NUM(8)],['nine','תשע',NUM(9)],['ten','עשר',NUM(10)]]},
+ {t:'חיות',c:'#d9f5e6',icon:'🐱',words:[['cat','חתול','🐱'],['dog','כלב','🐶'],['fish','דג','🐟'],['bird','ציפור','🐦'],['cow','פרה','🐮'],['horse','סוס','🐴'],['rabbit','ארנב','🐰'],['lion','אריה','🦁']]}
+];
+const L6=[
+ {t:'זמן פנוי',c:'#fff1c9',icon:'🚲',
+  words:[['read a book','קוראת ספר','📖'],['play the piano','מנגנת בפסנתר','🎹'],['ride a bike','רוכבת על אופניים','🚲'],['swim','שוחה','🏊'],['draw','מציירת','🎨'],['bake a cake','אופה עוגה','🎂'],['visit friends','מבקרת חברות','👭'],['help at home','עוזרת בבית','🧹']],
+  sent:[['I usually read in the evening.','בדרך כלל אני קוראת בערב.'],['She plays the piano every day.','היא מנגנת בפסנתר כל יום.'],['Does she ride a bike? Yes, she does.','האם היא רוכבת על אופניים? כן.'],['We don\'t swim in winter.','אנחנו לא שוחות בחורף.']]},
+ {t:'מקומות בעיר',c:'#dceaff',icon:'🏙️',
+  words:[['library','ספרייה','📚'],['park','פארק','🌳'],['bakery','מאפייה','🥖'],['post office','דואר','📮'],['hospital','בית חולים','🏥'],['synagogue','בית כנסת','🕍'],['bank','בנק','🏦'],['bus stop','תחנת אוטובוס','🚏']],
+  sent:[['There is a library near my house.','יש ספרייה ליד הבית שלי.'],['There are two parks in our town.','יש שני פארקים בעיר שלנו.'],['Is there a bakery here?','האם יש כאן מאפייה?'],['The bank is next to the post office.','הבנק נמצא ליד הדואר.']]},
+ {t:'מה עשיתי אתמול',c:'#ece2ff',icon:'📅',
+  words:[['yesterday','אתמול','📅'],['visited','ביקרתי','🏡'],['played','שיחקתי','🧩'],['cooked','בישלתי','🍲'],['cleaned','ניקיתי','🧽'],['walked','הלכתי ברגל','🚶‍♀️'],['helped','עזרתי','🤝'],['baked','אפיתי','🧁']],
+  sent:[['Yesterday I helped my mother.','אתמול עזרתי לאמא שלי.'],['We visited Grandma last week.','ביקרנו את סבתא בשבוע שעבר.'],['She cleaned her room.','היא ניקתה את החדר שלה.'],['Did you walk to school? Yes, I did.','הלכת לבית הספר ברגל? כן.']]}
+];
+const ALLSTEPS=[['learn','מילים חדשות'],['listen','הקשבה'],['read','קריאה'],['build','משפטים'],['sound','צלילים'],['spell','כתיבה']];
+const LEVELS={talia:{L:L4,grade:'ד',steps:['learn','listen','read','build','sound','spell']},noya:{L:L1,grade:'א',steps:['learn','listen']},hodaya:{L:L6,grade:'ו',steps:['learn','listen','read','build','spell']}};
+let STEPS=ALLSTEPS;
+const praise=()=>[`כל הכבוד, ${ME}!`,'מצוין!','יפה מאוד!','נהדר!',G('איזו אלופה!','איזה אלוף!')];
+const start0=k=>({learn:G('בואי נלמד מילים חדשות!','בוא נלמד מילים חדשות!'),listen:G('תקשיבי טוב...','תקשיב טוב...'),read:G('את קוראת מעולה!','אתה קורא מעולה!'),build:'נבנה משפט ביחד',sound:G('הקשיבי לצליל','הקשב לצליל'),spell:'עכשיו כותבים!'})[k];
+const RS=x=>Array.isArray(x)?x.map(RS):(typeof x==='string'&&x.includes('|'))?x.split('|')[F?0:1]:x;
+function famSent(){
+  const o=others(),me=KIDS[WHO],out=[];
+  const f=KIDS[o[0]];out.push([`This is ${f.en}.`,`${f.f?'זאת':'זה'} ${f.name}.`]);
+  o.forEach(k=>{const c=KIDS[k],big=c.age>me.age;
+    out.push(c.f?[`${c.en} is my ${big?'big':'little'} sister.`,`${c.name} היא האחות ה${big?'גדולה':'קטנה'} שלי.`]:[`${c.en} is my ${big?'big':'little'} brother.`,`${c.name} הוא האח ה${big?'גדול':'קטן'} שלי.`])});
+  out.push(['I love my family.',G('אני אוהבת את המשפחה שלי.','אני אוהב את המשפחה שלי.')]);
+  return out;
+}
 const app=document.getElementById('app');
-const KEY='eng4-progress';
-let prog={};
-try{prog=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){prog={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+let prog={},GRADE='ד';
+const KEY=k=>'eng4-progress-'+k;
+const loadProg=k=>{try{let v=localStorage.getItem(KEY(k));if(v==null&&k==='talia')v=localStorage.getItem('eng4-progress');return JSON.parse(v||'{}')||{}}catch(e){return{}}};
+const save=()=>{try{localStorage.setItem(KEY(WHO),JSON.stringify(prog))}catch(e){}};
+function setWho(k){
+  WHO=k;ME=KIDS[k].name;F=KIDS[k].f;prog=loadProg(k);
+  const lv=LEVELS[k];L=lv.L;GRADE=lv.grade;STEPS=ALLSTEPS.filter(x=>lv.steps.includes(x[0]));
+  try{localStorage.setItem('lomdot-who',k)}catch(e){}
+  if(L!==L4)return;
+  const girl=others().find(x=>KIDS[x].f);
+  L[0].words[3][2]='k:'+girl;L[0].words[4][2]=k==='boy'?'👦':'k:boy';L[0].sent=famSent();
+}
 
 const hasTTS='speechSynthesis' in window;
 let vc=null;
@@ -227,25 +280,27 @@ const say=(t,slow)=>{if(!hasTTS)return;try{speechSynthesis.cancel();const u=new 
 const pic=p=>p==='skirt'?SKIRT:(typeof p==='string'&&p.startsWith('k:'))?`<span class="kp">${kid(p.slice(2))}</span>`:p;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const stars=n=>'<b>★</b>'.repeat(n)+'★'.repeat(3-n);
-const total=()=>L.reduce((s,_,i)=>s+(prog[i]||0),0);
+const total=(p=prog)=>L.reduce((s,_,i)=>s+(p[i]||0),0);
 const sayBtns=t=>`<div class="row"><button class="btn main" data-say="${t}">${SPK} השמעה</button><button class="btn" data-slow="${t}">לאט</button></div>`;
 
+const names=a=>a.slice(0,-1).map(k=>KIDS[k].name).join(', ')+' ו'+KIDS[a[a.length-1]].name;
 function home(){
   S=null;
-  const pct=Math.round(total()/15*100);
+  const MAX=L.length*3,pct=Math.round(total()/MAX*100);
   app.innerHTML=`<section class="hero band"><div class="sunball"></div><div class="cloud" style="width:110px;height:40px;left:150px;top:30px;opacity:.55"></div><div class="cloud" style="width:70px;height:26px;left:110px;top:120px;opacity:.4"></div>
-  <div class="wrap"><div class="txt"><a class="toall" href="../">→ לכל הלומדות</a><p class="hi">היי ${ME}! 👋</p><h1>אנגלית לכיתה ד'</h1><p>הודיה, נויה ודויד לומדים איתך. חמישה שיעורים של כחצי שעה: מילים חדשות, הקשבה, קריאה, משפטים, צלילים וכתיבה, בקצב שלך.</p>
-  <div class="meter"><div class="bar"><i style="width:${pct}%"></i></div><span>${total()} כוכבים מתוך 15</span></div></div>${crew('')}</div></section>
+  <div class="wrap"><div class="txt"><div class="toprow"><a class="toall" href="../?who=${WHO}">→ לכל המקצועות</a><a class="toall" href="../">לא ${ME}? החלפה</a></div><p class="hi">היי ${ME}! 👋</p><h1>אנגלית לכיתה ${GRADE}'</h1><p>${names(others())} ${others().includes('boy')?'לומדים':'לומדות'} איתך. ${L.length===5?'חמישה':'שלושה'} שיעורים: ${STEPS.map(x=>x[1]).join(', ')}, בקצב שלך.</p>
+  <div class="meter"><div class="bar"><i style="width:${pct}%"></i></div><span>${total()} כוכבים מתוך ${MAX}</span></div></div>${crew('')}</div></section>
   <section class="band"><div class="wrap">${hasTTS?'':'<div class="nosound">בדפדפן הזה אין השמעה. כדאי לפתוח את הלומדה בספארי או בכרום.</div>'}
   <div class="grid">${L.map((l,i)=>`<button class="lcard" data-start="${i}"><span class="ic" style="background:${l.c}">${l.icon}</span><span class="num">שיעור ${i+1}</span><h3>${l.t}</h3><span class="st">${stars(prog[i]||0)}</span></button>`).join('')}</div>
   <p class="foot">כדאי לעשות שיעור אחד ביום. אפשר לחזור על שיעור כמה פעמים שרוצים.</p></div></section>`;
 }
 
 let S=null;
-function start(li){S={li,step:0};loadStep()}
+function start(li){S={li,step:0,t0:Date.now()};loadStep()}
 function loadStep(){
   const l=L[S.li],k=STEPS[S.step][0];
-  S.items=k==='learn'?l.words:k==='build'?shuffle(l.sent):k==='sound'?shuffle(l.snd.items):k==='spell'?shuffle(l.words).slice(0,6):shuffle(l.words);
+  const W=RS(l.words);S.W=W;
+  S.items=k==='learn'?W:k==='build'?shuffle(RS(l.sent)):k==='sound'?shuffle(l.snd.items):k==='spell'?shuffle(W).slice(0,6):shuffle(W);
   S.i=0;S.ok=0;S.miss=false;S.lock=false;
   q();
 }
@@ -254,7 +309,7 @@ function frame(inner,buddy=true){
   app.innerHTML=`<section class="band"><div class="wrap">
   <div class="top"><h2 class="ltitle">שיעור ${S.li+1}: ${l.t}</h2><button class="back" data-home="1">לכל השיעורים</button></div>
   <div class="steps">${STEPS.map((s,i)=>`<span class="${i<S.step?'done':i===S.step?'on':''}">${s[1]}</span>`).join('')}</div>
-  <div class="stage${buddy?' hasb':''}"><div class="inner">${inner}</div>${buddy?`<div class="buddy" aria-live="polite"><div class="bub" id="bub">${S.i===0?START[k]:''}</div>${kid('talia',{id:'tk',cls:S.i===0?'wave':''})}</div>`:''}</div></div></section>`;
+  <div class="stage${buddy?' hasb':''}"><div class="inner">${inner}</div>${buddy?`<div class="buddy" aria-live="polite"><div class="bub" id="bub">${S.i===0?start0(k):''}</div>${kid(WHO,{id:'tk',cls:S.i===0?'wave':''})}</div>`:''}</div></div></section>`;
 }
 function react(type,msg){
   const t=document.getElementById('tk'),b=document.getElementById('bub');
@@ -265,31 +320,31 @@ const cnt=()=>`<div class="count">${S.i+1} מתוך ${S.items.length}</div>`;
 function q(){
   const k=STEPS[S.step][0],it=S.items[S.i],l=L[S.li];S.miss=false;S.lock=false;
   if(k==='learn'){
-    frame(`<p class="ask">הקשיבי, ואז הגידי את המילה בקול</p>${cnt()}<span class="big">${pic(it[2])}</span><div class="word en">${it[0]}</div><div class="he" id="he"></div>${sayBtns(it[0])}
+    frame(`<p class="ask">${G('הקשיבי, ואז הגידי את המילה בקול','הקשב, ואז הגד את המילה בקול')}</p>${cnt()}<span class="big">${pic(it[2])}</span><div class="word en">${it[0]}</div><div class="he" id="he"></div>${sayBtns(it[0])}
     <div class="row"><button class="btn" data-he="${it[1]}">מה זה בעברית?</button></div>
     <div class="row">${S.i>0?'<button class="btn" data-prev="1">הקודם</button>':''}<button class="btn sun" data-next="1">${S.i<S.items.length-1?'הבא':'סיימתי, לתרגול!'}</button></div>`);
     say(it[0]);
   }else if(k==='listen'||k==='read'){
-    const opts=shuffle([it,...shuffle(l.words.filter(w=>w!==it)).slice(0,3)]);
-    frame(`<p class="ask">${k==='listen'?'הקשיבי ובחרי את התמונה הנכונה':'קראי את המילה ובחרי את התמונה'}</p>${cnt()}
+    const opts=shuffle([it,...shuffle(S.W.filter(w=>w[0]!==it[0])).slice(0,3)]);
+    frame(`<p class="ask">${k==='listen'?G('הקשיבי ובחרי את התמונה הנכונה','הקשב ובחר את התמונה הנכונה'):G('קראי את המילה ובחרי את התמונה','קרא את המילה ובחר את התמונה')}</p>${cnt()}
     ${k==='read'?`<div class="word en">${it[0]}</div>`:sayBtns(it[0])}
-    <div class="opts">${opts.map(o=>`<button class="opt" data-pick="${o===it?1:0}">${pic(o[2])}</button>`).join('')}</div><div class="fb" id="fb"></div>`);
+    <div class="opts">${opts.map(o=>`<button class="opt" data-pick="${o[0]===it[0]?1:0}">${pic(o[2])}</button>`).join('')}</div><div class="fb" id="fb"></div>`);
     if(k==='listen')say(it[0]);
   }else if(k==='build'){
     const toks=it[0].split(' ');let sh=shuffle(toks);let n=0;while(sh.join(' ')===it[0]&&n++<8)sh=shuffle(toks);
     S.pool=sh;S.built=[];
-    frame(`<p class="ask">הקשיבי וסדרי את המילים למשפט</p>${cnt()}<div class="he">${it[1]}</div>${sayBtns(it[0])}<div id="bz"></div><div class="fb" id="fb"></div>
+    frame(`<p class="ask">${G('הקשיבי וסדרי את המילים למשפט','הקשב וסדר את המילים למשפט')}</p>${cnt()}<div class="he">${it[1]}</div>${sayBtns(it[0])}<div id="bz"></div><div class="fb" id="fb"></div>
     <div class="row"><button class="btn" data-clear="1">לסדר מחדש</button><button class="btn main" data-check="1">בדיקה</button></div>`);
     drawBuild();say(it[0]);
   }else if(k==='sound'){
     const opts=shuffle(it);
-    frame(`<div class="sndbox">${l.snd.intro}</div><p class="ask">הקשיבי ובחרי את המילה ששמעת</p>${cnt()}${sayBtns(it[0])}
+    frame(`<div class="sndbox">${l.snd.intro}</div><p class="ask">${G('הקשיבי ובחרי את המילה ששמעת','הקשב ובחר את המילה ששמעת')}</p>${cnt()}${sayBtns(it[0])}
     <div class="opts">${opts.map(o=>`<button class="opt txt en" data-pick="${o===it[0]?1:0}">${o}</button>`).join('')}</div><div class="fb" id="fb"></div>`);
     say(it[0]);
   }else if(k==='spell'){
     S.hint=0;
-    frame(`<p class="ask">הקשיבי וכתבי את המילה באנגלית</p>${cnt()}<span class="big">${pic(it[2])}</span>${sayBtns(it[0])}
-    <form id="sf"><input class="spell" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="כתבי את המילה"></form>
+    frame(`<p class="ask">${G('הקשיבי וכתבי את המילה באנגלית','הקשב וכתוב את המילה באנגלית')}</p>${cnt()}<span class="big">${pic(it[2])}</span>${sayBtns(it[0])}
+    <form id="sf"><input class="spell" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${G('כתבי את המילה','כתוב את המילה')}"></form>
     <div class="hint en" id="hn">${mask(it[0],0)}</div><div class="fb" id="fb"></div>
     <div class="row"><button class="btn" data-hint="1">רמז: עוד אות</button><button class="btn main" data-spell="1">בדיקה</button></div>`);
     say(it[0]);setTimeout(()=>{const e=document.getElementById('sp');if(e)e.focus()},50);
@@ -303,13 +358,13 @@ function drawBuild(){
 function good(msg){
   if(S.lock)return;S.lock=true;
   if(!S.miss)S.ok++;
-  const m=msg||PRAISE[Math.floor(Math.random()*PRAISE.length)];
+  const P=praise(),m=msg||P[Math.floor(Math.random()*P.length)];
   const fb=document.getElementById('fb');if(fb){fb.className='fb good';fb.textContent=m}
   react('cheer',m);
   setTimeout(next,1500);
 }
 function bad(msg){
-  S.miss=true;const m=msg||'כמעט! נסי שוב';const fb=document.getElementById('fb');if(fb){fb.className='fb bad';fb.textContent=m}
+  S.miss=true;const m=msg||G('כמעט! נסי שוב','כמעט! נסה שוב');const fb=document.getElementById('fb');if(fb){fb.className='fb bad';fb.textContent=m}
   react('think','לא נורא, עוד ניסיון!');
 }
 function next(){
@@ -319,20 +374,21 @@ function next(){
   S['s'+S.step]=k==='learn'?1:S.ok/S.items.length;
   S.step++;
   if(S.step>=STEPS.length)return finish();
-  const h=HELPERS[(S.li+S.step)%HELPERS.length];
-  frame(`<div class="done"><div class="kids">${fig(h,{cls:'cheer'})}${fig('talia',{cls:'cheer',d:.2})}</div><p class="ask">${KIDS[h].name}: "כל הכבוד, ${ME}! סיימת את השלב ${STEPS[S.step-1][1]}!"</p>
+  const h=others()[(S.li+S.step)%3];
+  frame(`<div class="done"><div class="kids">${fig(h,{cls:'cheer'})}${fig(WHO,{cls:'cheer',d:.2})}</div><p class="ask">${KIDS[h].name}: "כל הכבוד, ${ME}! סיימת את השלב ${STEPS[S.step-1][1]}!"</p>
   ${k==='learn'?'':`<p class="count">${S.ok} מתוך ${S.items.length} נכון בניסיון הראשון</p>`}
   <div class="row"><button class="btn sun" data-go="1">לשלב הבא: ${STEPS[S.step][1]}</button></div></div>`,false);
 }
 function finish(){
   let sum=0;for(let i=1;i<STEPS.length;i++)sum+=S['s'+i];
   const avg=sum/(STEPS.length-1),n=avg>=.85?3:avg>=.6?2:1;
-  prog[S.li]=Math.max(prog[S.li]||0,n);save();
+  prog[S.li]=Math.max(prog[S.li]||0,n);save();const res=lomdotAward(WHO,avg*100,{subj:'אנגלית',lesson:L[S.li].t,sec:(Date.now()-S.t0)/1000});
   const nx=S.li+1<L.length;
   frame(`<div class="done">${crew('cheer')}<p class="ask">סיימת את שיעור ${S.li+1}, ${ME}!</p><div class="stars">${'★'.repeat(n)}<s>${'★'.repeat(3-n)}</s></div>
   <p class="count">${n===3?'עבודה מושלמת! כולם גאים בך.':n===2?'יפה מאוד! אפשר לחזור על השיעור כדי לקבל שלושה כוכבים.':'כדאי לחזור על השיעור עוד פעם. אנחנו איתך!'}</p>
   <div class="row">${nx?`<button class="btn sun" data-start="${S.li+1}">לשיעור הבא</button>`:''}<button class="btn" data-start="${S.li}">שוב את השיעור הזה</button><button class="btn" data-home="1">לכל השיעורים</button></div></div>`,false);
-  say('Great job, Talia!');
+  say(`Great job, ${KIDS[WHO].en}!`);
+  lomdotCelebrate({who:WHO,name:ME,res,svg:kid(WHO,{cls:'cheer'})});
 }
 
 app.addEventListener('click',e=>{
@@ -349,7 +405,7 @@ app.addEventListener('click',e=>{
   if(d.in!==undefined){if(S.lock)return;S.built.push(S.pool.splice(+d.in,1)[0]);return drawBuild()}
   if(d.out!==undefined){if(S.lock)return;S.pool.push(S.built.splice(+d.out,1)[0]);return drawBuild()}
   if(d.clear){if(S.lock)return;S.pool=shuffle([...S.pool,...S.built]);S.built=[];return drawBuild()}
-  if(d.check){const it=S.items[S.i];if(S.pool.length)return bad('צריך להשתמש בכל המילים');if(S.built.join(' ')===it[0]){say(it[0]);good()}else bad('הסדר לא נכון. נסי שוב');return}
+  if(d.check){const it=S.items[S.i];if(S.pool.length)return bad('צריך להשתמש בכל המילים');if(S.built.join(' ')===it[0]){say(it[0]);good()}else bad(G('הסדר לא נכון. נסי שוב','הסדר לא נכון. נסה שוב'));return}
   if(d.hint){const w=S.items[S.i][0];S.hint=Math.min(S.hint+1,w.replace(/ /g,'').length);S.miss=true;document.getElementById('hn').textContent=mask(w,S.hint);return}
   if(d.spell)return checkSpell();
 });
@@ -357,10 +413,11 @@ app.addEventListener('submit',e=>{e.preventDefault();checkSpell()});
 function checkSpell(){
   if(S.lock)return;const w=S.items[S.i][0],el=document.getElementById('sp');
   const v=(el.value||'').trim().toLowerCase().replace(/\s+/g,' ');
-  if(!v)return bad('כתבי את המילה ואז לחצי בדיקה');
+  if(!v)return bad(G('כתבי את המילה ואז לחצי בדיקה','כתוב את המילה ואז לחץ בדיקה'));
   if(v===w){document.getElementById('hn').textContent=w;say(w);good()}else{bad('לא בדיוק. אפשר לבקש רמז');el.select()}
 }
-home();
+{let w=null;try{w=new URLSearchParams(location.search).get('who')||localStorage.getItem('lomdot-who')}catch(e){}
+ if(!KIDS[w]||w==='boy'){location.replace('../')}else{try{localStorage.setItem('lomdot-who',w)}catch(e){}setWho(w);home()}}
 }
 </script>
 </body>

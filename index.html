@@ -3,25 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>הלומדות של הנכדות</title>
+<title>הלומדות של הנכדים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff7ec;--ink:#1b2440;--mute:#5b6683;--sky:#2c6fe0;--sun:#ffc23d;--line:#f1dfc4}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
 .wrap{max-width:1000px;margin:0 auto}
-.hero{background:linear-gradient(170deg,#ff8a5b,#ffb44d);color:#fff;padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:end}
-.hero .txt{padding-bottom:clamp(22px,4vw,44px)}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
-.hero p{margin:0;font-size:18px;max-width:520px}
-.kids{--s:1;display:flex;align-items:flex-end;gap:2px;justify-content:center}
-.kids figure{margin:0;display:flex;flex-direction:column;align-items:center}
-.kids figcaption{background:#fff;color:var(--ink);font-weight:700;font-size:15px;border-radius:12px 12px 0 0;padding:3px 10px;margin-top:-4px;white-space:nowrap}
-.kids .kid{height:calc(var(--s)*var(--h))}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:6px}.kids{--s:.78}}
+.hero{background:linear-gradient(170deg,#ff8a5b,#ffb44d);color:#fff}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+.hero p{margin:0;font-size:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chip{display:inline-block;color:#fff;background:rgba(255,255,255,.22);border-radius:12px;padding:8px 14px;font-weight:500;font-size:15px;text-decoration:none;min-height:40px}
+.whogrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px;align-items:end}
+@media(max-width:700px){.whogrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.whob{background:#fff;color:var(--ink);border-radius:24px;padding:16px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 6px 0 rgba(0,0,0,.15);transition:transform .15s}
+.whob:hover{transform:translateY(-4px)}
+.whob.last{outline:4px solid var(--sun)}
+.whob .kid{height:clamp(120px,22vw,190px)}
+.whob b{font-size:24px}
+.coins{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#8a6200;background:#fff4cc;border-radius:999px;padding:2px 12px;font-size:16px}
+.coin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#e6a700);color:#7a5200;font-size:13px;font-weight:800;box-shadow:inset 0 0 0 2px #c98d00}
+.fam{background:#fff;border-radius:26px;border:2px solid var(--line);padding:18px 14px 0;text-align:center;overflow:hidden}
+.fam h2{margin:0 0 4px;font-size:24px}.fam p{margin:0 0 6px;color:var(--mute)}
+.famrow{display:flex;justify-content:center;align-items:flex-end;gap:2px;flex-wrap:wrap}
+.famrow figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.famrow .kid{height:clamp(120px,16vw,170px)}
+.famrow figcaption{font-weight:700;font-size:14px;background:#fff7ec;border-radius:10px 10px 0 0;padding:2px 8px;white-space:nowrap}
+.adult .aL{transform-box:view-box;transform-origin:36px 88px;animation:clapL 1.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.adult .aR{transform-box:view-box;transform-origin:84px 88px;animation:clapR 1.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes clapL{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-46deg)}}
+@keyframes clapR{0%,100%{transform:rotate(28deg)}50%{transform:rotate(46deg)}}
+.cheerbub{display:inline-block;background:#fff8e3;border:2px solid #ffe2a0;border-radius:16px;padding:4px 12px;font-weight:700;margin-bottom:6px}
+.me{display:flex;align-items:flex-end;gap:18px}
+.me .kid{height:clamp(110px,18vw,160px);flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.card{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;background:#fff;border:2px solid var(--line);box-shadow:0 6px 0 var(--line);border-radius:22px;padding:20px;color:inherit;text-decoration:none;transition:transform .15s}
+a.card:hover{transform:translateY(-3px)}
+.card .ic{grid-row:span 2;width:80px;height:80px;border-radius:20px;display:grid;place-items:center;font-size:28px;font-weight:800}
+.card h2{margin:0;font-size:24px;line-height:1.2}
+.card span{color:var(--mute);font-size:15px}
+.card .st{color:#c79a1c;font-weight:700}
+.soon{border-style:dashed;box-shadow:none}
+.soon .ic{filter:grayscale(.6);opacity:.7}
+.soon h2{color:var(--mute)}
+.foot{color:var(--mute);font-size:14px;text-align:center;margin-top:24px}
 .kid{display:block;overflow:visible;width:auto}
 .kid .bodyg{animation:bob 2.6s ease-in-out infinite;animation-delay:var(--d,0s);transform-box:view-box;transform-origin:60px 220px}
 .kid .eyes{animation:blink 4.4s infinite;animation-delay:var(--d,0s);transform-box:view-box;transform-origin:60px 54px}
@@ -32,29 +62,56 @@ h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 10px;font-weight:8
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(7deg)}}
 @keyframes wave{0%,100%{transform:rotate(-130deg)}50%{transform:rotate(-165deg)}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.card{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;background:#fff;border:2px solid var(--line);box-shadow:0 6px 0 var(--line);border-radius:22px;padding:20px;color:inherit;text-decoration:none;transition:transform .15s}
-.card:hover{transform:translateY(-3px)}
-.card .ic{grid-row:span 2;width:80px;height:80px;border-radius:20px;display:grid;place-items:center;font-size:30px;font-weight:800;background:#dceaff;color:var(--sky)}
-.card h2{margin:0;font-size:24px;line-height:1.2}
-.card span{color:var(--mute);font-size:15px}
-.soon{opacity:.55;border-style:dashed;box-shadow:none}
-.soon .ic{background:#f1e7d8;color:#a08660}
-.foot{color:var(--mute);font-size:14px;text-align:center;margin-top:24px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<section class="hero band"><div class="wrap"><div class="txt"><h1>הלומדות של הנכדות</h1><p>לומדים, משחקים ואוספים כוכבים: הודיה, טליה, נויה ודויד.</p></div><div class="kids" id="kids"></div></div></section>
-<section class="band"><div class="wrap"><div class="grid">
-<a class="card" href="english/"><span class="ic">ABC</span><h2>אנגלית לכיתה ד'</h2><span>לטליה: חמישה שיעורים עם השמעה, משחקים וכוכבים</span></a>
-<div class="card soon"><span class="ic">+</span><h2>עוד לומדות בקרוב</h2><span>המקום הזה מחכה ללומדה הבאה</span></div>
-</div><p class="foot">עובד בכרום ובספארי, במחשב, באייפד ובטלפון.</p></div></section>
+<div id="app"></div>
 <script src="kids.js"></script>
+<script src="coins.js"></script>
 <script>
 {
-const fig=(id,o={})=>`<figure>${kid(id,o)}<figcaption>${KIDS[id].name}</figcaption></figure>`;
-document.getElementById('kids').innerHTML=fig('hodaya',{d:.3})+fig('talia',{cls:'wave'})+fig('noya',{d:.6})+fig('boy',{d:.9});
+const ORDER=['hodaya','talia','noya','boy'];
+const app=document.getElementById('app');
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const stars=(key,k)=>{try{let v=get(key+'-'+k);if(v==null&&key==='eng4-progress'&&k==='talia')v=get('eng4-progress');const p=JSON.parse(v||'{}')||{};return Object.values(p).reduce((a,b)=>a+(+b||0),0)}catch(e){return 0}};
+const GRADE={hodaya:'ו',talia:'ד',noya:'א'};
+/* לומדונים: היתרה של כל ילד */
+const coinTag=k=>{const n=lomdotBalance(k),t=lomdotToday(k);return `<span class="coins"${n<0?' style="color:#c1121f;background:#ffe3e0"':''}><span class="coin">ל</span>${n} ${Math.abs(n)===1?'לומדון':'לומדונים'}</span>${t?`<span style="font-size:14px;color:var(--mute)">היום: ${t} ${t===1?'שיעור':'שיעורים'}</span>`:''}`};
+/* המקצועות: זהים להודיה, טליה ונויה. דויד מקבל לומדה משלו */
+const SUBJ=[
+ {t:'אנגלית',ic:'ABC',bg:'#dceaff',fg:'#2c6fe0',href:()=>'english/',d:k=>`לכיתה ${GRADE[k]}': שיעורים עם השמעה, משחקים וכוכבים`,key:'eng4-progress'},
+ {t:'חשבון',ic:'1+2',bg:'#d9f5e6',fg:'#16804a',href:()=>'math/',d:k=>({talia:'שברים מעורבים',noya:'ספירה, חיבור וחיסור עד 10',hodaya:'משמעות האחוז'})[k]+': חמישה שיעורים',key:'math-progress'},
+ {t:'עברית',ic:'אב',bg:'#ffe1d6',fg:'#c8492c',href:()=>'hebrew/',d:k=>`סיפורי צדיקים וצדיקות לכיתה ${GRADE[k]}'`,key:'heb-progress'},
+ {t:'קודש',ic:'📖',bg:'#ece2ff',fg:'#6a3fc4',href:()=>null,d:()=>'בקרוב'}
+];
+function who(){
+  const last=get('lomdot-who');
+  history.replaceState(null,'',location.pathname);
+  app.innerHTML=`<section class="hero band"><div class="wrap" style="text-align:center"><h1>מי לומד היום?</h1><p>לוחצים על התמונה שלך ומתחילים.</p>
+  <div class="whogrid">${ORDER.map((k,i)=>`<button class="whob${k===last?' last':''}" data-who="${k}">${kid(k,{cls:k===last?'wave':'',d:i*.3})}<b>${KIDS[k].name}</b>${coinTag(k)}</button>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap"><div class="fam"><span class="cheerbub">איזה כיף שאתם לומדים! 👏</span><h2>כל המשפחה מעודדת</h2><p>אבא, אמא, סבא וסבתא שמחים בכל לומדון שאתם מרוויחים.</p>
+  <div class="famrow">${ADULT_ORDER.map((a,i)=>`<figure>${adult(a,{d:i*.2})}<figcaption>${ADULTS[a].name}</figcaption></figure>`).join('')}</div></div>
+  <p class="foot">ציון 100 בשיעור = 10 לומדונים. ציון נמוך יותר = פחות, ומתחת ל-70 יורדים לומדונים. כל שיעור נוסף באותו יום נותן בונוס. עובד בכרום ובספארי, במחשב, באייפד ובטלפון.</p></div></section>`;
+}
+function subjects(k){
+  set('lomdot-who',k);
+  history.replaceState(null,'','?who='+k);
+  const n=KIDS[k].name,boy=k==='boy';
+  const cards=boy
+   ?`<a class="card" href="abc/?who=boy"><span class="ic" style="background:#fff1c9;color:#b07d00">אA</span><h2>אותיות ומספרים</h2><span>עברית, אנגלית ורוסית · <b class="st">★ ${stars('abc-progress',k)}</b></span></a>`
+   :SUBJ.map(s=>{const h=s.href(k);const inner=`<span class="ic" style="background:${s.bg};color:${s.fg}">${s.ic}</span><h2>${s.t}</h2><span>${s.d(k)}${h&&s.key?` · <b class="st">★ ${stars(s.key,k)}</b>`:''}</span>`;
+     return h?`<a class="card" href="${h}?who=${k}">${inner}</a>`:`<div class="card soon">${inner}</div>`}).join('');
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div class="top"><span></span><button class="chip" data-back="1">לא ${n}? החלפה</button></div>
+  <div class="me">${kid(k,{cls:'wave'})}<div><h1>היי ${n}! 👋</h1><p>מה לומדים היום?</p><p style="margin-top:8px">${coinTag(k)}</p></div></div></div></section>
+  <section class="band"><div class="wrap"><div class="grid">${cards}</div><p class="foot">אפשר לחזור לכל מקצוע מתי שרוצים. הכוכבים נשמרים במכשיר הזה.</p></div></section>`;
+}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.who)return subjects(b.dataset.who);
+  if(b.dataset.back)return who();});
+let w=null;try{w=new URLSearchParams(location.search).get('who')}catch(e){}
+KIDS[w]?subjects(w):who();
 }
 </script>
 </body>
