@@ -38,6 +38,7 @@ h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 8px;font-weight:80
 .adult .aR{transform-box:view-box;transform-origin:84px 88px;animation:clapR 1.2s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes clapL{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-46deg)}}
 @keyframes clapR{0%,100%{transform:rotate(28deg)}50%{transform:rotate(46deg)}}
+.log{margin:18px auto 0;max-width:640px;text-align:center;background:#eef4ff;border:2px solid #cfdcf5;border-radius:16px;padding:10px 14px;font-weight:600;color:#2a3d66}
 .cheerbub{display:inline-block;background:#fff8e3;border:2px solid #ffe2a0;border-radius:16px;padding:4px 12px;font-weight:700;margin-bottom:6px}
 .me{display:flex;align-items:flex-end;gap:18px}
 .me .kid{height:clamp(110px,18vw,160px);flex:none}
@@ -93,6 +94,7 @@ function who(){
   <div class="whogrid">${ORDER.map((k,i)=>`<button class="whob${k===last?' last':''}" data-who="${k}">${kid(k,{cls:k===last?'wave':'',d:i*.3})}<b>${KIDS[k].name}</b>${coinTag(k)}</button>`).join('')}</div></div></section>
   <section class="band"><div class="wrap"><div class="fam"><span class="cheerbub">איזה כיף שאתם לומדים! 👏</span><h2>כל המשפחה מעודדת</h2><p>אבא, אמא, סבא וסבתא שמחים בכל לומדון שאתם מרוויחים.</p>
   <div class="famrow">${ADULT_ORDER.map((a,i)=>`<figure>${adult(a,{d:i*.2})}<figcaption>${ADULTS[a].name}</figcaption></figure>`).join('')}</div></div>
+  <p class="log">📒 הלומדה שומרת יומן פעילות ומדווחת לסבא יובל: מה למדתם, כמה זמן, מתי וכמה לומדונים קיבלתם.</p>
   <p class="foot">ציון 100 בשיעור = 10 לומדונים. ציון נמוך יותר = פחות, ומתחת ל-70 יורדים לומדונים. כל שיעור נוסף באותו יום נותן בונוס. עובד בכרום ובספארי, במחשב, באייפד ובטלפון.</p></div></section>`;
 }
 function subjects(k){
