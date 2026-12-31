@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חשבון: שברים מעורבים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2fbf6;--ink:#17303a;--mute:#5a6e74;--g:#16804a;--g2:#33b06f;--sun:#ffc23d;--coral:#ff6b5b;--line:#cfeadb;--pie:#ff8a5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding:clamp(22px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+.hero{background:linear-gradient(170deg,var(--g),var(--g2));color:#fff}
+.hero .wrap{display:flex;align-items:flex-end;gap:20px;justify-content:space-between;flex-wrap:wrap}
+.hero h1{font-size:clamp(30px,6vw,50px);line-height:1.05;margin:6px 0 8px;font-weight:800}
+.hero p{margin:0;font-size:18px;max-width:560px}
+.hero .kid{height:clamp(120px,18vw,170px)}
+.chip{display:inline-block;color:#fff;background:rgba(255,255,255,.22);border-radius:12px;padding:6px 12px;font-weight:500;font-size:15px;text-decoration:none;margin-inline-end:6px}
+.meter{margin-top:14px;display:flex;gap:10px;align-items:center;font-weight:500}
+.meter .bar{flex:0 1 240px;height:12px;background:rgba(255,255,255,.35);border-radius:9px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--sun)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.lcard{background:#fff;border-radius:22px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;text-align:start;box-shadow:0 6px 0 var(--line);border:2px solid var(--line)}
+.lcard .ic{grid-row:span 3;width:84px;height:76px;border-radius:18px;display:grid;place-items:center;background:#e4f6ec}
+.lcard .num{font-size:14px;color:var(--mute)}
+.lcard h3{margin:0;font-size:21px;line-height:1.2}
+.lcard .st{font-size:22px;letter-spacing:2px;color:#d4dbe8}.lcard .st b{color:var(--sun);font-weight:400}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ltitle{font-size:clamp(22px,4vw,30px);font-weight:800;margin:0}
+.back{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:500;min-height:44px}
+.stage{background:#fff;border-radius:26px;border:2px solid var(--line);box-shadow:0 8px 0 var(--line);padding:clamp(18px,4vw,34px);text-align:center;display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:12px;align-items:end}
+.stage.nob{display:block}
+.buddy{display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.buddy .kid{height:140px}
+.bub{background:#fff8e3;border:2px solid #ffe2a0;border-radius:16px;padding:6px 10px;font-weight:700;font-size:15px;line-height:1.3;min-height:1.3em}
+@media(max-width:820px){.stage{display:flex;flex-direction:column-reverse}.buddy{flex-direction:row-reverse;margin:-4px auto 6px}.buddy .kid{height:90px}}
+.ask{font-size:21px;font-weight:700;margin:0 0 6px}
+.count{color:var(--mute);font-size:15px;margin-bottom:10px}
+.expl{background:#f2fbf6;border:2px solid var(--line);border-radius:18px;padding:14px 18px;font-size:19px;max-width:640px;margin:0 auto 14px;text-align:start}
+.expl b{color:var(--g)}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:center;gap:14px;font-size:clamp(34px,7vw,52px);font-weight:800;flex-wrap:wrap;justify-content:center}
+.mx{display:inline-flex;align-items:center;gap:6px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font-size:.62em;line-height:1.05}
+.fr>*{display:block;min-width:1.2em;text-align:center}
+.fr>*:first-child{border-bottom:4px solid currentColor;padding-bottom:2px}
+.pies{direction:ltr;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.pies svg{width:clamp(64px,12vw,92px);height:auto}
+.inp{width:2.2em;font:inherit;font-size:.9em;text-align:center;border:3px solid var(--line);border-radius:14px;padding:2px 0;background:#fff;color:var(--ink)}
+.fr .inp{font-size:1em;width:2em}
+.inp:focus{border-color:var(--g);outline:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.btn{min-height:48px;padding:10px 20px;border-radius:16px;font-weight:700;font-size:18px;background:#e4f2ea;display:inline-flex;align-items:center;gap:8px}
+.btn.main{background:var(--g);color:#fff;box-shadow:0 4px 0 #0e5c34}
+.btn.sun{background:var(--sun);color:#3d2a00;box-shadow:0 4px 0 #c9901a}
+.opts{direction:ltr;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:680px;margin:14px auto 4px}
+@media(max-width:600px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{background:#fff;border:3px solid var(--line);border-radius:20px;padding:10px 4px;min-height:96px;display:grid;place-items:center;font-size:40px;font-weight:800}
+.opt.good{border-color:var(--g);background:#e5f8ee}.opt.bad{border-color:var(--coral);background:#ffecea;opacity:.6}
+.fb{min-height:34px;font-size:22px;font-weight:800;margin-top:6px}
+.fb.good{color:var(--g)}.fb.bad{color:var(--coral)}
+.hintbox{color:var(--mute);font-size:18px;min-height:28px}
+.done .stars{font-size:60px;color:var(--sun);letter-spacing:6px}.done .stars s{color:#d4dbe8;text-decoration:none}
+.foot{color:var(--mute);font-size:14px;text-align:center}
+.coinw{font-size:24px;font-weight:800;color:#b07d00;margin:6px 0}
+.say{font-size:20px;background:#e4f2ea;border-radius:12px;padding:2px 8px;vertical-align:middle}
+.objs{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-size:clamp(34px,6vw,48px);max-width:360px;margin:6px auto}
+.objs .x{position:relative;opacity:.45}.objs .x:after{content:"✖";position:absolute;inset:0;color:#e53935;font-size:.9em;display:grid;place-items:center}
+.pair{direction:ltr;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.plus{font-size:44px;color:var(--g)}
+.ten{direction:ltr;display:grid;grid-template-columns:repeat(5,44px);gap:6px;justify-content:center;margin:10px auto}
+.ten i{width:44px;height:44px;border:3px solid #7a4a2a;border-radius:8px;background:#fff}.ten i.on{background:var(--pie)}
+.g100{direction:ltr;display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:min(260px,70vw);margin:10px auto;border:3px solid #2a5a40;padding:2px;border-radius:6px}
+.g100 i{aspect-ratio:1;background:#fff;border:1px solid #cfe3d8}.g100 i.on{background:var(--pie);border-color:#e0703f}
+.kid{display:block;overflow:visible;width:auto}
+.kid .bodyg{animation:bob 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:60px 220px}
+.kid .eyes{animation:blink 4.4s infinite;transform-box:view-box;transform-origin:60px 54px}
+.kid .pony{animation:sway 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:86px 42px}
+.kid .armL{transform-box:view-box;transform-origin:37px 97px;transition:transform .3s}
+.kid .armR{transform-box:view-box;transform-origin:83px 97px;transition:transform .3s}
+.kid .headg{transform-box:view-box;transform-origin:60px 86px;transition:transform .3s}
+.kid.wave .armR{animation:wave 1.1s ease-in-out infinite}
+.kid.cheer .bodyg{animation:jump .6s ease-out 3}.kid.cheer .armR{transform:rotate(-140deg)}.kid.cheer .armL{transform:rotate(140deg)}
+.kid.think .headg{transform:rotate(-9deg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(7deg)}}
+@keyframes wave{0%,100%{transform:rotate(-130deg)}50%{transform:rotate(-165deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-20px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../kids.js"></script>
+<script src="../coins.js"></script>
+<script>
+{
+let WHO=null;try{WHO=new URLSearchParams(location.search).get('who')||localStorage.getItem('lomdot-who')}catch(e){}
+if(!KIDS[WHO]||WHO==='boy'){location.replace('../');throw 0}
+const ME=KIDS[WHO].name;
+const app=document.getElementById('app');
+const KEY='math-progress-'+WHO;
+let prog={};try{prog=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const DEN=[2,3,4,5,6,8];
+const sayHe=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[?%]/g,m=>m==='%'?' אחוז':''));u.lang='he-IL';const v=speechSynthesis.getVoices().find(v=>/^he/i.test(v.lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+
+/* ציור: עיגול מחולק ל-d חלקים ו-n מהם צבועים */
+function pie(n,d){
+  const r=40,c=45;let s='';
+  for(let i=0;i<d;i++){const a0=i/d*2*Math.PI-Math.PI/2,a1=(i+1)/d*2*Math.PI-Math.PI/2;
+    const x0=c+r*Math.cos(a0),y0=c+r*Math.sin(a0),x1=c+r*Math.cos(a1),y1=c+r*Math.sin(a1);
+    s+=d===1?`<circle cx="${c}" cy="${c}" r="${r}" fill="${i<n?'var(--pie)':'#fff'}"/>`:`<path d="M${c} ${c}L${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${i<n?'var(--pie)':'#fff'}" stroke="#7a4a2a" stroke-width="1.6"/>`}
+  return `<svg viewBox="0 0 90 90" aria-hidden="true">${s}<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#7a4a2a" stroke-width="2.4"/></svg>`;
+}
+const pies=(w,n,d)=>`<div class="pies">${Array.from({length:w},()=>pie(d,d)).join('')}${n?pie(n,d):''}</div>`;
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const mx=(w,n,d)=>`<span class="mx">${w?`<span>${w}</span>`:''}${n?fr(n,d):''}${!w&&!n?'0':''}</span>`;
+const inpMx=(d)=>`<span class="mx"><input class="inp" id="iw" inputmode="numeric" aria-label="שלמים"><span class="fr"><input class="inp" id="in" inputmode="numeric" aria-label="מונה"><span>${d}</span></span></span>`;
+
+/* רמות: כל לומדת מקבלת את השיעורים של הכיתה שלה */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const OBJ=['🍎','⭐','🎈','🌸','🧁','🍓'];
+const objs=(n,o,cross=0)=>`<div class="objs">${Array.from({length:n},(_,i)=>`<span class="${i>=n-cross?'x':''}">${o}</span>`).join('')}</div>`;
+const frame10=n=>`<div class="ten">${Array.from({length:10},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
+const grid100=k=>`<div class="g100">${Array.from({length:100},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</div>`;
+const numOpts=(ans,lo,hi,n=4)=>{const s=new Set([ans]);let t=0;while(s.size<n&&t++<99){const v=ans+pick([-3,-2,-1,1,2,3]);if(v>=lo&&v<=hi)s.add(v)}while(s.size<n){const v=rnd(lo,hi);s.add(v)}return shuffle([...s]).map(v=>({html:String(v),ok:v===ans}))};
+const choice=(ask,show,opts,extra='')=>({ask,show,opts,extra});
+const input=(ask,show,ans,hint,extra='')=>({ask,show,ans,hint,extra});
+
+/* טליה – כיתה ד: שברים מעורבים */
+const TALIA=[
+ {t:'מה זה שבר מעורב?',ex:mx(2,3,4),pic:pies(2,3,4),
+  expl:`<b>שבר מעורב</b> הוא מספר שלם ועוד שבר.<br>שני עיגולים שלמים ועוד שלושה רבעים של עיגול הם <b>2 ושלושה רבעים</b>:`,
+  gen(){const d=pick(DEN),w=rnd(1,3),n=rnd(1,d-1);const c=[[w,n,d]];
+    for(const x of shuffle([[w,d-n,d],[w+1,n,d],[Math.max(1,w-1),n,d],[w,n,d===8?6:d+1]])){if(c.length>=4)break;if(x[1]>0&&x[1]<x[2]&&!c.some(y=>y.join()===x.join()))c.push(x)}
+    while(c.length<4){const x=[rnd(1,4),rnd(1,d-1),d];if(!c.some(y=>y.join()===x.join()))c.push(x)}
+    return choice('איזה שבר מעורב מתאים לציור?',pies(w,n,d),shuffle(c).map(o=>({html:`<span class="math" style="font-size:40px">${mx(...o)}</span>`,ok:o.join()===[w,n,d].join()})))}},
+ {t:'משבר מעורב לשבר מדומה',ex:mx(2,3,4),pic:pies(2,3,4),
+  expl:`כופלים את <b>השלם</b> ב<b>מכנה</b> ומוסיפים את <b>המונה</b>.<br>2 ושלושה רבעים: 2 × 4 = 8, ועוד 3 = 11. התשובה: 11 רבעים.`,
+  gen(){const d=pick(DEN),w=rnd(1,4),n=rnd(1,d-1);return input('כתבי כשבר מדומה',`${pies(w,n,d)}<div class="math">${mx(w,n,d)}<span>=</span><span class="fr"><input class="inp" id="in" inputmode="numeric" aria-label="מונה"><span>${d}</span></span></div>`,{n:w*d+n},`${w} × ${d} = ${w*d}, ועוד ${n}`)}},
+ {t:'משבר מדומה לשבר מעורב',ex:mx(2,3,4),pic:pies(2,3,4),
+  expl:`מחלקים את <b>המונה</b> ב<b>מכנה</b>.<br>11 רבעים: 4 נכנס ב-11 פעמיים (8), ונשארים 3. התשובה: 2 ושלושה רבעים.`,
+  gen(){const d=pick(DEN),w=rnd(1,4),n=rnd(1,d-1),N=w*d+n;return input('כתבי כשבר מעורב',`<div class="math">${fr(N,d)}<span>=</span>${inpMx(d)}</div>`,{w,n,d},`כמה פעמים ${d} נכנס ב-${N}? ומה נשאר?`)}},
+ {t:'השוואת שברים מעורבים',ex:mx(1,3,4),pic:pies(1,3,4),
+  expl:`קודם משווים את <b>השלמים</b>. מי שיש לו יותר שלמים – גדול יותר.<br>אם השלמים שווים, משווים את <b>המונים</b> (כשהמכנה זהה).`,
+  gen(){const d=pick(DEN),w1=rnd(1,4),n1=rnd(1,d-1);let w2,n2;const t=rnd(0,5);
+    if(t<2){w2=w1;n2=rnd(1,d-1)}else if(t<3){w2=w1;n2=n1}else{w2=Math.max(1,w1+pick([-1,1,2]));n2=rnd(1,d-1)}
+    const v1=w1*d+n1,v2=w2*d+n2,ans=v1>v2?'>':v1<v2?'<':'=';
+    return choice('איזה סימן מתאים?',`<div class="math">${mx(w1,n1,d)}<span style="color:var(--mute)">?</span>${mx(w2,n2,d)}</div>`,['<','=','>'].map(o=>({html:o,ok:o===ans})),'<div class="hintbox">הסימן &gt; אומר "גדול מ-", והסימן &lt; אומר "קטן מ-". הפה הפתוח פונה למספר הגדול.</div>')}},
+ {t:'חיבור וחיסור שברים מעורבים',ex:mx(1,2,3),pic:pies(1,2,3),
+  expl:`מחברים את <b>השלמים</b> לחוד ואת <b>השברים</b> לחוד.<br>אם השבר יצא גדול מ-1, הופכים חלק ממנו לשלם: 1 ושני שלישים + 1 ושני שלישים = 2 וארבעה שלישים = <b>3 ושליש</b>.`,
+  gen(){const d=pick([3,4,5,6,8]);let a=[rnd(1,4),rnd(1,d-1)],b=[rnd(1,3),rnd(1,d-1)];const add=Math.random()<.55;
+    let A=a[0]*d+a[1],B=b[0]*d+b[1];if(!add&&A<=B){[a,b]=[b,a];[A,B]=[B,A]}if(!add&&A===B){a[0]++;A+=d}
+    const R=add?A+B:A-B,op=add?'+':'−';
+    return input('פתרי, וכתבי את התשובה כשבר מעורב',`<div class="math">${mx(a[0],a[1],d)}<span>${op}</span>${mx(b[0],b[1],d)}<span>=</span>${inpMx(d)}</div>`,{w:Math.floor(R/d),n:R%d,d},`השלמים: ${a[0]} ${op} ${b[0]}. השברים: ${a[1]} ${op} ${b[1]} חלקי ${d}.`,'<div class="hintbox">אם אין שבר בתשובה, כתבי 0 במונה.</div>')}}
+];
+/* נויה – כיתה א: ספירה, חיבור וחיסור עד 10 */
+const NOYA=[
+ {t:'סופרים עד 10',ex:'5',pic:objs(5,'⭐'),
+  expl:`סופרים כל ציור פעם אחת בלבד: אחת, שתיים, שלוש...<br>כאן יש <b>5</b> כוכבים.`,
+  gen(){const n=rnd(1,10),o=pick(OBJ);return choice('כמה יש?',objs(n,o),numOpts(n,1,10))}},
+ {t:'חיבור עד 10',ex:'2 + 3',pic:objs(2,'🍎')+'<b class="plus">+</b>'+objs(3,'🍎'),
+  expl:`<b>חיבור</b> זה לשים יחד וסופרים הכול.<br>2 תפוחים ועוד 3 תפוחים זה <b>5</b> תפוחים.`,
+  gen(){const a=rnd(1,6),b=rnd(1,10-a),o=pick(OBJ);return choice('כמה יש ביחד?',`<div class="pair">${objs(a,o)}<b class="plus">+</b>${objs(b,o)}</div><div class="math">${a} + ${b} = ?</div>`,numOpts(a+b,1,10))}},
+ {t:'חיסור עד 10',ex:'5 − 2',pic:objs(5,'🎈',2),
+  expl:`<b>חיסור</b> זה להוריד. סופרים מה נשאר.<br>היו 5 בלונים, 2 עפו. נשארו <b>3</b>.`,
+  gen(){const a=rnd(2,10),b=rnd(1,a-1),o=pick(OBJ);return choice('כמה נשאר?',`${objs(a,o,b)}<div class="math">${a} − ${b} = ?</div>`,numOpts(a-b,0,10))}},
+ {t:'איפה יותר?',ex:'4 < 6',pic:objs(4,'🌸')+'<b class="plus">?</b>'+objs(6,'🌸'),
+  expl:`משווים בין שתי קבוצות. איפה יש <b>יותר</b>?<br>הסימן &gt; פותח את הפה אל המספר הגדול.`,
+  gen(){const a=rnd(1,10);let b=rnd(1,10);if(Math.random()<.2)b=a;const ans=a>b?'>':a<b?'<':'=',o=pick(OBJ);
+    return choice('איזה סימן מתאים?',`<div class="pair" dir="ltr">${objs(a,o)}<b class="plus">?</b>${objs(b,o)}</div><div class="math">${a} ? ${b}</div>`,['<','=','>'].map(x=>({html:x,ok:x===ans})))}},
+ {t:'משלימים ל-10',ex:'7 + 3 = 10',pic:frame10(7),
+  expl:`במסגרת יש 10 משבצות. סופרים כמה <b>ריקות</b>.<br>7 מלאות, אז חסרות <b>3</b> עד 10.`,
+  gen(){const n=rnd(1,9);return choice('כמה חסר עד 10?',`${frame10(n)}<div class="math">${n} + ? = 10</div>`,numOpts(10-n,0,10))}}
+];
+/* הודיה – כיתה ו: משמעות האחוז */
+const PF=[[50,'1','2'],[25,'1','4'],[75,'3','4'],[10,'1','10'],[20,'1','5'],[1,'1','100'],[100,'1','1'],[40,'2','5'],[30,'3','10']];
+const HODAYA=[
+ {t:'מה זה אחוז?',ex:'35%',pic:grid100(35),
+  expl:`<b>אחוז</b> הוא חלק אחד ממאה.<br>בלוח של 100 משבצות, 35 משבצות צבועות הן <b>35%</b>.`,
+  gen(){const k=rnd(1,99);return input('כמה אחוזים מהלוח צבועים?',`${grid100(k)}<div class="math"><input class="inp" id="in" inputmode="numeric" aria-label="אחוזים"><span>%</span></div>`,{v:k},'כל משבצת היא אחוז אחד. ספרי שורות שלמות של 10 ועוד המשבצות הבודדות.')}},
+ {t:'אחוזים ושברים',ex:`25% = ${fr(1,4)}`,pic:grid100(25),
+  expl:`50% זה <b>חצי</b>, 25% זה <b>רבע</b>, 10% זה <b>עשירית</b>.<br>כי 25 מתוך 100 זה כמו 1 מתוך 4.`,
+  gen(){const x=pick(PF),rev=Math.random()<.5,others=shuffle(PF.filter(y=>y!==x)).slice(0,3);
+    return rev?choice(`איזה אחוז שווה לשבר?`,`<div class="math">${fr(x[1],x[2])}</div>`,shuffle([x,...others]).map(y=>({html:y[0]+'%',ok:y===x})))
+             :choice(`איזה שבר שווה ל-${x[0]}%?`,`<div class="math">${x[0]}%</div>`,shuffle([x,...others]).map(y=>({html:`<span class="math" style="font-size:40px">${fr(y[1],y[2])}</span>`,ok:y===x})))}},
+ {t:'אחוזים ומספרים עשרוניים',ex:'0.35 = 35%',pic:grid100(35),
+  expl:`מספר עשרוני הוא כמה מאיות: 0.35 זה 35 מאיות, כלומר <b>35%</b>.<br>מכפילים ב-100: 0.07 = 7%.`,
+  gen(){const k=pick([rnd(1,9),rnd(10,99),rnd(1,9)*10]);const dec=(k/100).toFixed(2).replace(/0$/,'').replace(/\.$/,'');
+    return input('כתבי באחוזים',`<div class="math"><span>${dec}</span><span>=</span><input class="inp" id="in" inputmode="numeric" aria-label="אחוזים"><span>%</span></div>`,{v:k},`${dec} × 100 = ?`)}},
+ {t:'אחוז מכמות',ex:'10% מ-200 = 20',pic:'',
+  expl:`10% זה עשירית: מחלקים ב-10. 50% זה חצי. 25% זה רבע.<br>10% מ-200 = 200 ÷ 10 = <b>20</b>.`,
+  gen(){const p=pick([10,20,25,50,75]),base={10:10,20:5,25:4,50:2,75:4}[p],q=base*rnd(2,30);const v=q*p/100;
+    return input(`כמה זה ${p}% מ-${q}?`,`<div class="math"><span>${p}% × ${q}</span><span>=</span><input class="inp" id="in" inputmode="numeric" aria-label="תשובה" style="width:3em"></div>`,{v},{10:'מחלקים ב-10',20:'מחלקים ב-5',25:'מחלקים ב-4',50:'מחלקים ב-2',75:'מחלקים ב-4 וכופלים ב-3'}[p])}},
+ {t:'הנחה במבצע',ex:'200 − 20%',pic:'',
+  expl:`מחשבים כמה שקלים <b>ההנחה</b>, ומחסירים מהמחיר.<br>חולצה ב-200 ₪ עם 20% הנחה: ההנחה 40 ₪, המחיר החדש <b>160 ₪</b>.`,
+  gen(){const p=pick([10,20,25,50]),base={10:10,20:5,25:4,50:2}[p],P=base*rnd(4,40);const v=P-P*p/100;const item=pick(['ספר','חולצה','קלמר','תיק','משחק','זוג נעליים']);
+    return input(`${item} עולה ${P} ₪, ויש ${p}% הנחה. כמה צריך לשלם?`,`<div class="math"><span>${P} − ${p}%</span><span>=</span><input class="inp" id="in" inputmode="numeric" aria-label="מחיר" style="width:3em"><span>₪</span></div>`,{v},`ההנחה היא ${p}% מ-${P}. כמה זה בשקלים?`)}}
+];
+const LV={talia:{L:TALIA,title:'שברים מעורבים',grade:'ד'},noya:{L:NOYA,title:'חשבון לכיתה א\'',grade:'א'},hodaya:{L:HODAYA,title:'משמעות האחוז',grade:'ו'}};
+const L=LV[WHO].L;
+const STEPS=8;
+const PRAISE=[`כל הכבוד, ${ME}!`,'מצוין!','יפה מאוד!','נהדר!','איזו אלופה!'];
+const stars=n=>'<b>★</b>'.repeat(n)+'★'.repeat(3-n);
+const total=()=>L.reduce((s,_,i)=>s+(prog[i]||0),0);
+function home(){
+  S=null;const pct=Math.round(total()/15*100);
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div><a class="chip" href="../?who=${WHO}">→ לכל המקצועות</a><h1>${LV[WHO].title}</h1><p>היי ${ME}! חמישה שיעורים קצרים לכיתה ${LV[WHO].grade}'. בכל שיעור הסבר קטן ושמונה תרגילים עם ציורים.</p>
+  <div class="meter"><div class="bar"><i style="width:${pct}%"></i></div><span>${total()} כוכבים מתוך 15</span></div></div>${kid(WHO,{cls:'wave'})}</div></section>
+  <section class="band"><div class="wrap"><div class="grid">${L.map((l,i)=>`<button class="lcard" data-start="${i}"><span class="ic"><span class="math" style="font-size:24px">${l.ex}</span></span><span class="num">שיעור ${i+1}</span><h3>${l.t}</h3><span class="st">${stars(prog[i]||0)}</span></button>`).join('')}</div>
+  <p class="foot">כדאי לעשות שיעור אחד ביום. התרגילים משתנים בכל פעם, אז אפשר לחזור כמה שרוצים.</p></div></section>`;
+}
+let S=null;
+function frame(inner,buddy=true,msg=''){
+  const l=L[S.li];
+  app.innerHTML=`<section class="band"><div class="wrap"><div class="top"><h2 class="ltitle">שיעור ${S.li+1}: ${l.t}</h2><button class="back" data-home="1">לכל השיעורים</button></div>
+  <div class="stage${buddy?'':' nob'}"><div>${inner}</div>${buddy?`<div class="buddy" aria-live="polite"><div class="bub" id="bub">${msg}</div>${kid(WHO,{id:'tk'})}</div>`:''}</div></div></section>`;
+}
+function start(li){S={li,i:0,ok:0,t0:Date.now()};const l=L[li];
+  frame(`<p class="ask">${l.t}</p><div class="expl">${l.expl}</div>${l.pic}<div class="math">${l.ex}</div><div class="row"><button class="btn sun" data-go="1">בואי נתרגל!</button></div>`,true,'בואי נלמד!');
+}
+function q(){
+  const t=L[S.li].gen();S.t=t;S.miss=false;S.lock=false;
+  const cnt=`<div class="count">תרגיל ${S.i+1} מתוך ${STEPS}</div>`;
+  const body=`<p class="ask">${t.ask} <button class="say" data-sayhe="${t.ask.replace(/"/g,'')}" aria-label="הקראה">🔊</button></p>${cnt}${t.show}`+
+   (t.opts?`<div class="opts" style="${t.opts.length===3?'grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px':''}">${t.opts.map(o=>`<button class="opt" data-pick="${o.ok?1:0}">${o.html}</button>`).join('')}</div>`:'')+t.extra;
+  frame(`${body}<div class="hintbox" id="hn"></div><div class="fb" id="fb"></div>${t.opts?'':`<div class="row"><button class="btn" data-hint="1">רמז</button><button class="btn main" data-check="1">בדיקה</button></div>`}`,true,S.i===0?'בהצלחה!':'');
+  if(!t.opts)setTimeout(()=>{const e=document.querySelector('.inp');if(e)e.focus()},50);
+}
+function hint(){S.miss=true;document.getElementById('hn').textContent=S.t.hint}
+function react(type,msg){const k=document.getElementById('tk'),b=document.getElementById('bub');if(k){k.classList.remove('cheer','think');void k.getBoundingClientRect();k.classList.add(type)}if(b)b.textContent=msg}
+function good(){if(S.lock)return;S.lock=true;if(!S.miss)S.ok++;const m=pick(PRAISE);const f=document.getElementById('fb');f.className='fb good';f.textContent=m;react('cheer',m);setTimeout(next,1500)}
+function bad(m){S.miss=true;const f=document.getElementById('fb');f.className='fb bad';f.textContent=m||'כמעט! נסי שוב';react('think','לא נורא, עוד ניסיון!')}
+const val=id=>{const e=document.getElementById(id);return e&&e.value.trim()!==''?+e.value.trim().replace(',','.'):NaN};
+function check(){
+  if(S.lock)return;const a=S.t.ans;
+  if('v' in a||'n' in a&&!('w' in a)){const v=val('in');if(isNaN(v))return bad('כתבי מספר');(v===('v' in a?a.v:a.n))?good():bad()}
+  else{const w=val('iw'),n=val('in');if(isNaN(w)||isNaN(n))return bad('כתבי את השלמים ואת המונה');
+    if(w===a.w&&n===a.n)good();else if(w*a.d+n===a.w*a.d+a.n)bad('נכון בערך, אבל המונה צריך להיות קטן מהמכנה');else bad()}
+}
+function next(){S.i++;if(S.i<STEPS)return q();finish()}
+function finish(){
+  const r=S.ok/STEPS,n=r>=.85?3:r>=.6?2:1;prog[S.li]=Math.max(prog[S.li]||0,n);save();const res=lomdotAward(WHO,r*100,{subj:'חשבון',lesson:L[S.li].t,sec:(Date.now()-S.t0)/1000});const nx=S.li+1<L.length;
+  frame(`<div class="done">${kid(WHO,{cls:'cheer'}).replace('class="kid','style="height:170px;margin:0 auto" class="kid')}<p class="ask">סיימת את שיעור ${S.li+1}, ${ME}!</p><div class="stars">${'★'.repeat(n)}<s>${'★'.repeat(3-n)}</s></div>
+  <p class="count">${S.ok} מתוך ${STEPS} נכון בניסיון הראשון. ${n===3?'עבודה מושלמת!':'אפשר לחזור על השיעור ולקבל עוד כוכבים.'}</p>
+  <div class="row">${nx?`<button class="btn sun" data-start="${S.li+1}">לשיעור הבא</button>`:''}<button class="btn" data-start="${S.li}">שוב את השיעור הזה</button><button class="btn" data-home="1">לכל השיעורים</button></div></div>`,false);
+  lomdotCelebrate({who:WHO,name:ME,res,svg:kid(WHO,{cls:'cheer'})});
+}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.start!==undefined)return start(+d.start);
+  if(d.home)return home();
+  if(d.go)return q();
+  if(d.sayhe!==undefined)return sayHe(d.sayhe);
+  if(d.hint)return hint();
+  if(d.check)return check();
+  if(d.pick!==undefined){if(S.lock)return;if(d.pick==='1'){b.classList.add('good');good()}else{b.classList.add('bad');b.disabled=true;bad()}}
+});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('inp')){e.preventDefault();check()}});
+home();
+}
+</script>
+</body>
+</html>

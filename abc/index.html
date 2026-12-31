@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אותיות ומספרים לדויד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff8e6;--ink:#2a2412;--mute:#6e6550;--y:#ffb703;--y2:#ffd166;--b:#2c6fe0;--line:#f2e2b8;--good:#1fa560;--coral:#ff6b5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:4px solid var(--b);outline-offset:2px}
+.band{padding:clamp(18px,4vw,40px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+.hero{background:linear-gradient(170deg,var(--y),var(--y2))}
+.hero .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero h1{font-size:clamp(30px,6vw,50px);line-height:1.05;margin:6px 0;font-weight:800}
+.hero .kid{height:clamp(110px,16vw,150px)}
+.chip{display:inline-block;color:var(--ink);background:rgba(255,255,255,.55);border-radius:12px;padding:6px 12px;font-weight:500;font-size:15px;text-decoration:none}
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.langs{grid-template-columns:1fr}}
+.lang{background:#fff;border:3px solid var(--line);border-radius:24px;padding:16px;text-align:center;box-shadow:0 6px 0 var(--line)}
+.lang h2{margin:0 0 10px;font-size:26px}
+.lang .big{font-size:64px;font-weight:800;line-height:1;color:var(--b);margin-bottom:10px}
+.tiles{display:grid;gap:10px}
+.tile{background:#fff4d1;border-radius:16px;padding:12px;font-weight:700;font-size:20px;display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.tile span{color:#c79a1c;font-size:18px;letter-spacing:1px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ltitle{font-size:clamp(22px,4vw,30px);font-weight:800;margin:0}
+.back{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:500;min-height:48px}
+.stage{background:#fff;border-radius:28px;border:3px solid var(--line);box-shadow:0 8px 0 var(--line);padding:clamp(16px,4vw,32px);text-align:center;position:relative}
+.card{font-size:clamp(130px,30vw,220px);font-weight:800;line-height:1.05;color:var(--b);background:#f4f8ff;border-radius:32px;padding:10px 30px;display:inline-block;min-width:60%;cursor:pointer}
+.card.en,.card.ru{direction:ltr}
+.dots{direction:ltr;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:320px;margin:12px auto 0}
+.dots i{width:24px;height:24px;border-radius:50%;background:var(--y)}
+.name{font-size:32px;font-weight:700;margin-top:8px;color:var(--mute)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.btn{min-height:64px;min-width:64px;padding:10px 22px;border-radius:20px;font-weight:800;font-size:22px;background:#fff1c9;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.main{background:var(--b);color:#fff;box-shadow:0 5px 0 #1b4fa8}
+.btn.sun{background:var(--y);box-shadow:0 5px 0 #c98a00}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:760px;margin:16px auto}
+.opt{background:#fff;border:4px solid var(--line);border-radius:28px;font-size:clamp(70px,16vw,120px);font-weight:800;color:var(--b);min-height:150px;display:grid;place-items:center;transition:transform .15s}
+.opt.ltr{direction:ltr}
+.opt.good{border-color:var(--good);background:#e5f8ee;transform:scale(1.06)}
+.opt.bad{border-color:var(--coral);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.count{color:var(--mute)}
+.pal{position:absolute;left:14px;bottom:10px;pointer-events:none}.pal .kid{height:130px}
+@media(max-width:760px){.pal{position:static;display:flex;justify-content:center}.pal .kid{height:90px}}
+.stars{font-size:60px;color:var(--y);letter-spacing:6px}.stars s{color:#e3d9bf;text-decoration:none}
+.coinw{font-size:24px;font-weight:800;color:#b07d00}
+.nov{background:#ffecea;color:#8a2a20;border-radius:14px;padding:8px 12px;font-size:15px;margin-bottom:10px}
+.kid{display:block;overflow:visible;width:auto}
+.kid .bodyg{animation:bob 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:60px 180px}
+.kid .eyes{animation:blink 4.4s infinite;transform-box:view-box;transform-origin:60px 54px}
+.kid .armL{transform-box:view-box;transform-origin:37px 97px;transition:transform .3s}
+.kid .armR{transform-box:view-box;transform-origin:83px 97px;transition:transform .3s}
+.kid.wave .armR{animation:wave 1.1s ease-in-out infinite}
+.kid.cheer .bodyg{animation:jump .6s ease-out 3}.kid.cheer .armR{transform:rotate(-140deg)}.kid.cheer .armL{transform:rotate(140deg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes wave{0%,100%{transform:rotate(-130deg)}50%{transform:rotate(-165deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-20px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../kids.js"></script>
+<script src="../coins.js"></script>
+<script>
+{
+const WHO='boy';
+try{localStorage.setItem('lomdot-who','boy')}catch(e){}
+const app=document.getElementById('app');
+const KEY='abc-progress-boy';
+let prog={};try{prog=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* שלוש שפות: אותיות ומספרים עד 20. השם השני הוא מה שהקול אומר */
+const HE_L='א אָלֶף|ב בֵּית|ג גִּימֶל|ד דָּלֶת|ה הֵא|ו וָו|ז זַיִן|ח חֵית|ט טֵית|י יוּד|כ כַּף|ל לָמֶד|מ מֵם|נ נוּן|ס סָמֶךְ|ע עַיִן|פ פֵּא|צ צָדִי|ק קוּף|ר רֵישׁ|ש שִׁין|ת תָּו';
+const HE_N='אַחַת|שְׁתַּיִם|שָׁלוֹשׁ|אַרְבַּע|חָמֵשׁ|שֵׁשׁ|שֶׁבַע|שְׁמוֹנֶה|תֵּשַׁע|עֶשֶׂר|אַחַת עֶשְׂרֵה|שְׁתֵּים עֶשְׂרֵה|שְׁלוֹשׁ עֶשְׂרֵה|אַרְבַּע עֶשְׂרֵה|חֲמֵשׁ עֶשְׂרֵה|שֵׁשׁ עֶשְׂרֵה|שְׁבַע עֶשְׂרֵה|שְׁמוֹנֶה עֶשְׂרֵה|תְּשַׁע עֶשְׂרֵה|עֶשְׂרִים';
+const EN_L='Aa ay|Bb bee|Cc see|Dd dee|Ee ee|Ff ef|Gg gee|Hh aitch|Ii eye|Jj jay|Kk kay|Ll el|Mm em|Nn en|Oo oh|Pp pee|Qq cue|Rr ar|Ss ess|Tt tee|Uu you|Vv vee|Ww double you|Xx ex|Yy why|Zz zee';
+const EN_N='one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty';
+const RU_L='Аа а|Бб бэ|Вв вэ|Гг гэ|Дд дэ|Ее е|Ёё ё|Жж жэ|Зз зэ|Ии и|Йй и краткое|Кк ка|Лл эль|Мм эм|Нн эн|Оо о|Пп пэ|Рр эр|Сс эс|Тт тэ|Уу у|Фф эф|Хх ха|Цц цэ|Чч че|Шш ша|Щщ ща|Ъъ твёрдый знак|Ыы ы|Ьь мягкий знак|Ээ э|Юю ю|Яя я';
+const RU_N='один|два|три|четыре|пять|шесть|семь|восемь|девять|десять|одиннадцать|двенадцать|тринадцать|четырнадцать|пятнадцать|шестнадцать|семнадцать|восемнадцать|девятнадцать|двадцать';
+const letters=s=>s.split('|').map(x=>{const i=x.indexOf(' ');return{sym:x.slice(0,i),say:x.slice(i+1)}});
+const nums=s=>s.split('|').map((w,i)=>({sym:String(i+1),say:w,n:i+1}));
+const LANGS=[
+ {id:'he',name:'עברית',tts:'he-IL',big:'א',cls:'he',sets:[{t:'אותיות',items:letters(HE_L)},{t:'מספרים עד 20',items:nums(HE_N)}],bravo:'כָּל הַכָּבוֹד!',voiceName:'עברית'},
+ {id:'en',name:'אנגלית',tts:'en-US',big:'A',cls:'en',sets:[{t:'אותיות',items:letters(EN_L)},{t:'מספרים עד 20',items:nums(EN_N)}],bravo:'Great job!',voiceName:'אנגלית'},
+ {id:'ru',name:'רוסית',tts:'ru-RU',big:'А',cls:'ru',sets:[{t:'אותיות',items:letters(RU_L)},{t:'מספרים עד 20',items:nums(RU_N)}],bravo:'Молодец!',voiceName:'רוסית'}
+];
+const hasTTS='speechSynthesis' in window;
+const voice=lang=>{if(!hasTTS)return null;const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-').toLowerCase()===lang.toLowerCase())||vs.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)))||null};
+if(hasTTS)speechSynthesis.onvoiceschanged=()=>{};
+function say(text,lang,onend){if(!hasTTS){onend&&onend();return}try{const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=voice(lang);if(v)u.voice=v;u.rate=.8;if(onend)u.onend=onend;speechSynthesis.speak(u)}catch(e){onend&&onend()}}
+const stop=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const stars=n=>'★'.repeat(n)+'<s>'+'★'.repeat(3-n)+'</s>';
+const dots=n=>`<div class="dots">${'<i></i>'.repeat(n)}</div>`;
+let S=null;
+
+function home(){
+  stop();S=null;
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div><a class="chip" href="../?who=boy">→ לדף הבית</a><h1>היי דויד! 👋</h1><p>בוא נכיר אותיות ומספרים בשלוש שפות.</p></div>${kid('boy',{cls:'wave'})}</div></section>
+  <section class="band"><div class="wrap"><div class="langs">${LANGS.map((L,li)=>`<div class="lang"><h2>${L.name}</h2><div class="big">${L.big}</div><div class="tiles">
+   ${L.sets.map((st,si)=>`<button class="tile" data-learn="${li},${si}">${st.t}<span>${stars(prog[li*2+si]||0)}</span></button>`).join('')}
+   <button class="tile" data-count="${li}">סופרים עד 20 🎵<span></span></button></div></div>`).join('')}</div>
+  <p class="count" style="text-align:center">הקול מקריא כל אות וכל מספר. אם לא שומעים קול, כדאי לבדוק שהמכשיר לא על שקט.</p></div></section>`;
+}
+function head(L,t){return `<div class="top"><h2 class="ltitle">${L.name}: ${t}</h2><button class="back" data-home="1">חזרה</button></div>`}
+function noVoice(L){return voice(L.tts)?'':`<div class="nov">במכשיר הזה אין קול ב${L.voiceName}. אפשר להוסיף קול בהגדרות המכשיר.</div>`}
+function show(item,L){return `<div class="card ${L.cls}" data-again="1">${item.sym}</div>${item.n?dots(item.n):''}`}
+
+/* מכירים: אות אחרי אות */
+function learn(li,si){S={li,si,i:0,mode:'learn'};drawLearn()}
+function drawLearn(){
+  const L=LANGS[S.li],st=L.sets[S.si],it=st.items[S.i];
+  app.innerHTML=`<section class="band"><div class="wrap">${head(L,st.t)}<div class="stage">${noVoice(L)}<div class="count">${S.i+1} מתוך ${st.items.length}</div>${show(it,L)}
+  <div class="row"><button class="btn" data-prev="1" aria-label="הקודם">→</button><button class="btn sun" data-again="1">🔊 שוב</button><button class="btn" data-next="1" aria-label="הבא">←</button></div>
+  <div class="row"><button class="btn main" data-game="1">בוא נשחק! 🎲</button></div><div class="pal">${kid('boy',{cls:'wave'})}</div></div></div></section>`;
+  stop();say(it.say,L.tts);
+}
+/* משחק: שומעים ובוחרים */
+function game(){
+  const L=LANGS[S.li],st=L.sets[S.si];
+  S.mode='game';S.q=0;S.ok=0;S.t0=Date.now();S.order=shuffle(st.items).slice(0,10);nextQ();
+}
+function nextQ(){
+  const L=LANGS[S.li],st=L.sets[S.si],it=S.order[S.q];S.miss=false;S.lock=false;S.it=it;
+  const opts=shuffle([it,...shuffle(st.items.filter(x=>x!==it)).slice(0,2)]);
+  app.innerHTML=`<section class="band"><div class="wrap">${head(L,st.t+' – משחק')}<div class="stage">${noVoice(L)}<p style="font-size:24px;font-weight:700;margin:0">איפה ${L.id==='he'?'':'ה'}...? <button class="btn sun" data-again="1" style="min-height:48px;font-size:20px">🔊 שוב</button></p><div class="count">${S.q+1} מתוך ${S.order.length}</div>
+  <div class="opts">${opts.map(o=>`<button class="opt ${L.id==='he'?'':'ltr'}" data-pick="${o===it?1:0}">${o.sym.slice(0,L.id==='he'?1:2)}</button>`).join('')}</div><div class="pal">${kid('boy',{id:'dk'})}</div></div></div></section>`;
+  stop();say(it.say,L.tts);
+}
+function finish(){
+  const r=S.ok/S.order.length,n=r>=.8?3:r>=.5?2:1,k=S.li*2+S.si;prog[k]=Math.max(prog[k]||0,n);save();const res=lomdotAward('boy',r*100,{subj:'אותיות ומספרים',lesson:LANGS[S.li].name+' – '+LANGS[S.li].sets[S.si].t,sec:(Date.now()-S.t0)/1000});
+  const L=LANGS[S.li];
+  app.innerHTML=`<section class="band"><div class="wrap">${head(L,L.sets[S.si].t)}<div class="stage">${kid('boy',{cls:'cheer'}).replace('class="kid','style="height:160px;margin:0 auto" class="kid')}<p style="font-size:28px;font-weight:800">כל הכבוד, דויד!</p><div class="stars">${stars(n)}</div>
+  <div class="row"><button class="btn sun" data-game="1">עוד פעם</button><button class="btn" data-home="1">חזרה</button></div></div></div></section>`;
+  stop();say(L.bravo,L.tts);
+  lomdotCelebrate({who:'boy',name:'דויד',res,svg:kid('boy',{cls:'cheer'}),btn:'יאללה!'});
+}
+/* סופרים עד 20: המספרים מופיעים אחד אחרי השני */
+function count(li){
+  const L=LANGS[li],items=L.sets[1].items;S={li,mode:'count',i:0};
+  app.innerHTML=`<section class="band"><div class="wrap">${head(L,'סופרים עד 20')}<div class="stage">${noVoice(L)}<div class="card ${L.cls}" id="cn">1</div><div id="cd">${dots(1)}</div><div class="name" id="cw"></div>
+  <div class="row"><button class="btn sun" data-count="${li}">🔁 מההתחלה</button><button class="btn" data-home="1">חזרה</button></div><div class="pal">${kid('boy',{cls:'wave'})}</div></div></div></section>`;
+  stop();const run=S;
+  const step=i=>{if(S!==run||i>=items.length)return;const it=items[i];document.getElementById('cn').textContent=it.sym;document.getElementById('cd').innerHTML=dots(it.n);
+    say(it.say,L.tts,()=>setTimeout(()=>step(i+1),250))};
+  step(0);
+}
+app.addEventListener('click',e=>{const b=e.target.closest('button,[data-again]');if(!b)return;const d=b.dataset;
+  if(d.home)return home();
+  if(d.learn){const [l,s]=d.learn.split(',').map(Number);return learn(l,s)}
+  if(d.count!==undefined)return count(+d.count);
+  if(d.game)return game();
+  if(d.again!==undefined&&S){const L=LANGS[S.li];stop();return say((S.mode==='game'?S.it:L.sets[S.si].items[S.i]).say,L.tts)}
+  if(d.next){const n=LANGS[S.li].sets[S.si].items.length;S.i=(S.i+1)%n;return drawLearn()}
+  if(d.prev){const n=LANGS[S.li].sets[S.si].items.length;S.i=(S.i-1+n)%n;return drawLearn()}
+  if(d.pick!==undefined){if(S.lock)return;const L=LANGS[S.li];
+    if(d.pick==='1'){S.lock=true;if(!S.miss)S.ok++;b.classList.add('good');const k=document.getElementById('dk');if(k)k.classList.add('cheer');stop();say(L.bravo,L.tts);
+      setTimeout(()=>{S.q++;S.q<S.order.length?nextQ():finish()},1400)}
+    else{S.miss=true;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');stop();say(S.it.say,L.tts)}}
+});
+home();
+}
+</script>
+</body>
+</html>
