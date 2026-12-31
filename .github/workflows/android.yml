@@ -1,0 +1,46 @@
+# בניית אפליקציית האנדרואיד של הלומדות, ופרסום קובץ ההתקנה
+name: בניית אפליקציה לאנדרואיד
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: התקנת רכיבים
+        working-directory: app
+        run: npm ci && npx cap sync android
+      - name: מפתח החתימה
+        env:
+          KS: ${{ secrets.LOMDOT_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS" ]; then echo "חסר מפתח החתימה בהגדרות המאגר"; exit 1; fi
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/lomdot.keystore"
+      - name: בנייה
+        working-directory: app/android
+        env:
+          LOMDOT_KEYSTORE: ${{ runner.temp }}/lomdot.keystore
+          LOMDOT_KEY_PASS: ${{ secrets.LOMDOT_KEY_PASS }}
+        run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+      - name: שם הקובץ
+        run: cp app/android/app/build/outputs/apk/release/app-release.apk lomdot.apk
+      - name: פרסום
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-v${{ github.run_number }}
+          name: אפליקציית הלומדות – גרסה 1.${{ github.run_number }}
+          body: קובץ ההתקנה לטאבלט. מורידים את lomdot.apk ומתקינים.
+          files: lomdot.apk
+          make_latest: true

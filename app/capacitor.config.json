@@ -1,0 +1,13 @@
+{
+  "appId": "io.github.tiktiny.lomdot",
+  "appName": "הלומדות של הנכדים",
+  "webDir": "www",
+  "server": {
+    "url": "https://tiktiny.github.io/lomdot/",
+    "errorPath": "offline.html",
+    "allowNavigation": ["tiktiny.github.io"]
+  },
+  "android": {
+    "backgroundColor": "#ffd66b"
+  }
+}

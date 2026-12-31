@@ -123,6 +123,9 @@ function subjects(k){
 /* מצב ילדים: נעילה ללומדה בלבד. יוצאים רק עם קוד הורים */
 const sha=async t=>{try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lomdot:'+t));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'p'+t}};
 const kidOn=()=>get('lomdot-kidmode')==='1';
+/* באפליקציה בטאבלט: נעילה אמיתית של הטאבלט על הלומדה (הצמדת אפליקציה) */
+const NL=(()=>{try{const C=window.Capacitor;if(!C||!(C.isNativePlatform?C.isNativePlatform():C.platform==='android'))return null;if(C.registerPlugin)return C.registerPlugin('LockTask');return {start:()=>C.nativePromise('LockTask','start',{}),stop:()=>C.nativePromise('LockTask','stop',{})}}catch(e){return null}})();
+const nlock=on=>{try{NL&&Promise.resolve(NL[on?'start':'stop']()).catch(()=>{})}catch(e){}};
 const kb=document.getElementById('kidbtn');
 const drawKid=()=>{kb.textContent=kidOn()?'🔒 מצב ילדים – יציאה עם קוד':'🔒 מצב ילדים';kb.classList.toggle('on',kidOn())};
 function pinPad(title,sub,done){
@@ -140,7 +143,7 @@ addEventListener('popstate',()=>{if(kidOn())lockBack()});
 kb.onclick=()=>{
   if(!kidOn()){
     const saved=get('lomdot-pin');
-    const turnOn=()=>{set('lomdot-kidmode','1');drawKid();lockBack();try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}};
+    const turnOn=()=>{set('lomdot-kidmode','1');drawKid();lockBack();nlock(1);try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}};
     if(!saved){let first='';
       pinPad('קוד הורים חדש','בוחרים קוד של 4 ספרות. רק איתו אפשר לצאת ממצב ילדים.',async c=>{
         if(!first){first=c;document.querySelector('#pin p').textContent='מקלידים שוב את אותו קוד, לאישור.';return 'מקלידים שוב את הקוד'}
@@ -148,10 +151,10 @@ kb.onclick=()=>{
         set('lomdot-pin',await sha(c));turnOn();return true});
     }else turnOn();
   }else{
-    pinPad('יציאה ממצב ילדים','מקלידים את קוד ההורים.',async c=>{if(await sha(c)===get('lomdot-pin')){set('lomdot-kidmode','0');drawKid();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}return true}return 'הקוד לא נכון'});
+    pinPad('יציאה ממצב ילדים','מקלידים את קוד ההורים.',async c=>{if(await sha(c)===get('lomdot-pin')){set('lomdot-kidmode','0');drawKid();nlock(0);try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}return true}return 'הקוד לא נכון'});
   }
 };
-drawKid();lockBack();
+drawKid();lockBack();if(kidOn())nlock(1);
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.who)return subjects(b.dataset.who);
   if(b.dataset.back)return who();});

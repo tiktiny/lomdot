@@ -16,6 +16,7 @@ const logEv=ev=>{const log=get('lomdot-log',[]);log.push(ev);put('lomdot-log',lo
 /* התקנה בטאבלט ועבודה בלי רשת */
 if('serviceWorker' in navigator){const base=(document.currentScript&&document.currentScript.src)||'';try{navigator.serviceWorker.register(new URL('sw.js',base).href,{scope:new URL('./',base).href})}catch(e){}}
 if(!document.querySelector('link[rel=manifest]')){try{const base=document.currentScript.src;const l=document.createElement('link');l.rel='manifest';l.href=new URL('manifest.json',base).href;document.head.appendChild(l)}catch(e){}}
+try{const base=document.currentScript.src;[['apple-touch-icon','icon192.png'],['icon','icon192.png']].forEach(([r,f])=>{if(!document.querySelector(`link[rel="${r}"]`)){const l=document.createElement('link');l.rel=r;l.href=new URL(f,base).href;document.head.appendChild(l)}})}catch(e){}
 window.lomdotAward=function(who,score,info){
   score=Math.max(0,Math.min(100,Math.round(score)));
   const d=get('lomdot-day-'+who,{});const n=(d.date===today()?d.n:0)+1;put('lomdot-day-'+who,{date:today(),n});
