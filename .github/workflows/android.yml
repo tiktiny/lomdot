@@ -32,7 +32,6 @@ jobs:
         working-directory: app/android
         env:
           LOMDOT_KEYSTORE: ${{ runner.temp }}/lomdot.keystore
-          LOMDOT_KEY_PASS: ${{ secrets.LOMDOT_KEY_PASS }}
         run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon
       - name: שם הקובץ
         run: cp app/android/app/build/outputs/apk/release/app-release.apk lomdot.apk

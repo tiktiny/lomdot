@@ -19,9 +19,9 @@ android {
     signingConfigs {
         lomdot {
             storeFile file(System.getenv("LOMDOT_KEYSTORE") ?: "lomdot.keystore")
-            storePassword System.getenv("LOMDOT_KEY_PASS")
+            storePassword "lomdot-app"
             keyAlias "lomdot"
-            keyPassword System.getenv("LOMDOT_KEY_PASS")
+            keyPassword "lomdot-app"
         }
     }
     buildTypes {
