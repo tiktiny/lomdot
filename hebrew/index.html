@@ -79,10 +79,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 <script src="../kids.js"></script>
 <script src="../coins.js"></script>
 <script src="stories.js"></script>
+<script src="../readtap.js"></script>
 <script>
 {
 let WHO=null;try{WHO=new URLSearchParams(location.search).get('who')||localStorage.getItem('lomdot-who')}catch(e){}
 if(!STORIES[WHO]){location.replace('../');throw 0}
+/* הקראת הסיפור כולו רק לנויה; הודיה וטליה נוגעות במילה קשה והיא מוקראת לבד */
+const RA=lomdotRA(WHO);
 const ME=KIDS[WHO].name,GR={noya:'א',talia:'ד',hodaya:'ו'}[WHO],LIST=STORIES[WHO];
 const app=document.getElementById('app');document.body.className='lvl-'+WHO;
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
@@ -114,9 +117,10 @@ function home(){
 }
 function open(i){
   S={i,mode:'read',t0:S&&S.i===i&&S.t0?S.t0:Date.now()};const st=LIST[i];
-  app.innerHTML=`<section class="band"><div class="wrap"><div class="top"><button class="back" data-home="1">לכל הסיפורים</button><div class="tools"><button class="tool" data-read="1">🔊 הקראה</button><button class="tool" data-stop="1">עצירה</button><button class="tool" data-fs="-1" aria-label="אותיות קטנות יותר">א-</button><button class="tool" data-fs="1" aria-label="אותיות גדולות יותר">א+</button></div></div>
+  app.innerHTML=`<section class="band"><div class="wrap"><div class="top"><button class="back" data-home="1">לכל הסיפורים</button><div class="tools">${RA?'<button class="tool" data-read="1">🔊 הקראה</button><button class="tool" data-stop="1">עצירה</button>':''}<button class="tool" data-fs="-1" aria-label="אותיות קטנות יותר">א-</button><button class="tool" data-fs="1" aria-label="אותיות גדולות יותר">א+</button></div></div>
   <article class="paper"><div class="about">${st.ic} ${st.about}</div><h2>${st.t}</h2><div class="text" style="font-size:calc(var(--fs,22px) + ${fs*2}px)">${st.p.map(x=>`<p>${x}</p>`).join('')}</div>
   <div class="row"><button class="btn main" data-quiz="1">סיימתי לקרוא – לשאלות</button></div></article></div></section>`;
+  if(!RA){const pa=app.querySelector('.paper');pa.querySelector('.about').insertAdjacentHTML('afterend',lomdotTapHint(1));lomdotTapify(pa.querySelector('h2'));lomdotTapify(pa.querySelector('.text'))}
   scrollTo(0,0);
 }
 function quiz(){stop();S.mode='quiz';S.t0=S.t0||Date.now();S.q=0;S.ok=0;ask()}
@@ -125,6 +129,7 @@ function ask(){
   const opts=shuffle(q[1].map((t,i)=>({t,ok:i===q[2]})));
   app.innerHTML=`<section class="band"><div class="wrap"><div class="top"><h2 class="ltitle">${st.t}</h2><button class="back" data-back="1">חזרה לסיפור</button></div>
   <div class="stage"><p class="ask">${q[0]}</p><div class="count">שאלה ${S.q+1} מתוך ${st.q.length}</div><div class="opts">${opts.map(o=>`<button class="opt" data-pick="${o.ok?1:0}">${o.t}</button>`).join('')}</div><div class="fb" id="fb"></div></div></div></section>`;
+  if(!RA)lomdotTapify(app.querySelector('.ask'));
 }
 function finish(){
   const st=LIST[S.i],r=S.ok/st.q.length,n=r>=.99?3:r>=.6?2:1;prog[S.i]=Math.max(prog[S.i]||0,n);put(KEY,prog);
