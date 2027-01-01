@@ -72,6 +72,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 @keyframes wave{0%,100%{transform:rotate(-130deg)}50%{transform:rotate(-165deg)}}
 @keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-20px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.src{font-size:14px;color:#7a6f86;border-top:1px dashed #e3d9c4;margin:18px 0 0;padding-top:10px}
 </style>
 </head>
 <body>
@@ -120,6 +121,7 @@ function open(i){
   S={i,mode:'read',t0:S&&S.i===i&&S.t0?S.t0:Date.now()};const st=LIST[i];
   app.innerHTML=`<section class="band"><div class="wrap"><div class="top"><button class="back" data-home="1">לכל הסיפורים</button><div class="tools">${RA?'<button class="tool" data-read="1">🔊 הקראה</button><button class="tool" data-stop="1">עצירה</button>':''}<button class="tool" data-fs="-1" aria-label="אותיות קטנות יותר">א-</button><button class="tool" data-fs="1" aria-label="אותיות גדולות יותר">א+</button></div></div>
   <article class="paper"><div class="about">${st.ic} ${st.about}</div><h2>${st.t}</h2><div class="text" style="font-size:calc(var(--fs,22px) + ${fs*2}px)">${st.p.map(x=>`<p>${x}</p>`).join('')}</div>
+  ${st.src?`<p class="src">מקור: ${st.src}</p>`:''}
   <div class="row"><button class="btn main" data-quiz="1">סיימתי לקרוא – לשאלות</button></div></article></div></section>`;
   if(!RA){const pa=app.querySelector('.paper');pa.querySelector('.about').insertAdjacentHTML('afterend',lomdotTapHint(1));lomdotTapify(pa.querySelector('h2'));lomdotTapify(pa.querySelector('.text'))}
   scrollTo(0,0);
