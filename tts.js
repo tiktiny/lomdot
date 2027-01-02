@@ -10,9 +10,17 @@ if(!T)return;
 
 function Utterance(text){this.text=text==null?'':String(text);this.lang='';this.rate=1;this.pitch=1;this.volume=1;this.voice=null;this.onstart=null;this.onend=null;this.onerror=null}
 let gen=0,chain=Promise.resolve();
+/* רשימת הקולות שמותקנים בטאבלט, כדי שהלומדה תדע אם חסר קול בעברית או ברוסית */
+let VOICES=[];
+try{T.getSupportedLanguages().then(r=>{
+  const ls=(r&&r.languages)||[];
+  VOICES=ls.map(l=>{const t=String(l).replace('_','-').replace(/^iw/i,'he');return {lang:t,name:t,voiceURI:t,localService:true,default:false}});
+  try{S.onvoiceschanged&&S.onvoiceschanged({})}catch(e){}
+  try{window.dispatchEvent(new Event('lomdot-voices'))}catch(e){}
+}).catch(()=>{})}catch(e){}
 const S={
   speaking:false,pending:false,paused:false,onvoiceschanged:null,
-  getVoices(){return[]},
+  getVoices(){return VOICES},
   speak(u){
     const g=gen;
     chain=chain.then(()=>{

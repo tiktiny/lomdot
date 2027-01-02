@@ -72,12 +72,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 @keyframes wave{0%,100%{transform:rotate(-130deg)}50%{transform:rotate(-165deg)}}
 @keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-20px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.story{padding-block:10px!important}.story .top{margin-bottom:8px}.story .paper{padding:clamp(14px,2.6vw,30px) clamp(16px,3vw,36px)}.story .paper h2{margin-bottom:8px}
+@media(min-width:820px) and (min-aspect-ratio:5/4){.story .text{column-count:2;column-gap:44px;column-rule:1px solid #efe3c8;max-width:none}}
+.pgrow{justify-content:space-between;align-items:center;margin-top:14px}.pgn{color:var(--mute);font-size:15px}
 .src{font-size:14px;color:#7a6f86;border-top:1px dashed #e3d9c4;margin:18px 0 0;padding-top:10px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="../tts.js"></script>
+<script src="../fit.js"></script>
 <script src="../kids.js"></script>
 <script src="../coins.js"></script>
 <script src="stories.js"></script>
@@ -112,25 +116,49 @@ const stop=()=>{try{speechSynthesis.cancel()}catch(e){}};
 
 function home(){
   stop();S=null;const m=mins(),pct=Math.min(100,Math.round(m/30*100));
-  app.innerHTML=`<section class="hero band"><div class="wrap"><div><a class="chip" href="../?who=${WHO}">→ לכל המקצועות</a><h1>סיפורי צדיקים וצדיקות</h1><p>היי ${ME}! חצי שעה של קריאה לפני השינה. בוחרים סיפור, קוראים בנחת, ועונים על כמה שאלות.</p>
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div><a class="chip" href="../?who=${WHO}" data-bk="3">→ לכל המקצועות</a><h1>סיפורי צדיקים וצדיקות</h1><p>היי ${ME}! חצי שעה של קריאה לפני השינה. בוחרים סיפור, קוראים בנחת, ועונים על כמה שאלות.</p>
   <div class="meter"><span class="moon">🌙</span><div class="bar"><i style="width:${pct}%"></i></div><span>קראת היום ${m} מתוך 30 דקות${m>=30?' – כל הכבוד!':''}</span></div></div>${kid(WHO,{cls:'wave'})}</div></section>
   <section class="band"><div class="wrap"><div class="grid">${LIST.map((s,i)=>`<button class="scard" data-open="${i}"><span class="ic">${s.ic}</span><span class="num">סיפור ${i+1} · ${s.about}</span><h3>${s.t}</h3><span class="st">${stars(prog[i]||0)}</span></button>`).join('')}</div>
   <p class="foot">סיפורים לכיתה ${GR}'. הזמן נספר רק כשסיפור פתוח על המסך.</p></div></section>`;
 }
-function open(i){
-  S={i,mode:'read',t0:S&&S.i===i&&S.t0?S.t0:Date.now()};const st=LIST[i];
-  app.innerHTML=`<section class="band"><div class="wrap"><div class="top"><button class="back" data-home="1">לכל הסיפורים</button><div class="tools">${RA?'<button class="tool" data-read="1">🔊 הקראה</button><button class="tool" data-stop="1">עצירה</button>':''}<button class="tool" data-fs="-1" aria-label="אותיות קטנות יותר">א-</button><button class="tool" data-fs="1" aria-label="אותיות גדולות יותר">א+</button></div></div>
-  <article class="paper"><div class="about">${st.ic} ${st.about}</div><h2>${st.t}</h2><div class="text" style="font-size:calc(var(--fs,22px) + ${fs*2}px)">${st.p.map(x=>`<p>${x}</p>`).join('')}</div>
-  ${st.src?`<p class="src">מקור: ${st.src}</p>`:''}
-  <div class="row"><button class="btn main" data-quiz="1">סיימתי לקרוא – לשאלות</button></div></article></div></section>`;
-  if(!RA){const pa=app.querySelector('.paper');pa.querySelector('.about').insertAdjacentHTML('afterend',lomdotTapHint(1));lomdotTapify(pa.querySelector('h2'));lomdotTapify(pa.querySelector('.text'))}
+/* סיפור מחולק לעמודים: כל עמוד נכנס למסך אחד, בלי גלילה. מעבר בכפתורי קדימה ואחורה */
+/* יחידות קריאה: משפטים, כדי שכל עמוד יתמלא עד הסוף. משפטים מאותה פסקה מוצגים יחד */
+const UN=new Map();
+function units(st){if(UN.has(st))return UN.get(st);const u=[];st.p.forEach((x,pi)=>x.split(/(?<=[.!?:״”])\s+(?=\S)/).forEach(t=>u.push({pi,t})));UN.set(st,u);return u}
+const paras=us=>{let h='',cur=-1;us.forEach(u=>{if(u.pi!==cur){if(cur>=0)h+='</p>';h+='<p>';cur=u.pi}else h+=' ';h+=u.t});return h+(cur>=0?'</p>':'')};
+function page(st,a,b,pg,n,last){
+  const nav=`<div class="row pgrow">${pg>0?'<button class="btn" data-pgprev="1" data-bk="1">→ העמוד הקודם</button>':''}<span class="pgn">עמוד ${pg+1} מתוך ${n||'…'}</span>${last?'<button class="btn main" data-quiz="1" data-fwd="1">סיימתי לקרוא – לשאלות</button>':'<button class="btn sun" data-pgnext="1" data-fwd="1">העמוד הבא ←</button>'}</div>`;
+  app.innerHTML=`<section class="band story"><div class="wrap"><div class="top"><button class="back" data-home="1" data-bk="2">לכל הסיפורים</button><div class="tools">${RA?'<button class="tool" data-read="1">🔊 הקראה</button><button class="tool" data-stop="1">עצירה</button>':''}<button class="tool" data-fs="-1" aria-label="אותיות קטנות יותר">א-</button><button class="tool" data-fs="1" aria-label="אותיות גדולות יותר">א+</button></div></div>
+  <article class="paper">${pg===0?`<div class="about">${st.ic} ${st.about}</div><h2>${st.t}</h2>`:`<div class="about">${st.ic} ${st.t}</div>`}<div class="text" style="font-size:calc(var(--fs,22px) + ${fs*2}px)">${paras(units(st).slice(a,b))}</div>
+  ${last&&st.src?`<p class="src">מקור: ${st.src}</p>`:''}${nav}</article></div></section>`;
+  if(RA&&hasTTS&&speechSynthesis.getVoices().length&&!heVoice())app.querySelector('.paper').insertAdjacentHTML('afterbegin','<div class="taphint" style="background:#ffecea;border-color:#ffc9c2;color:#8a2a20">במכשיר הזה אין קול בעברית. לסבא: הגדרות ← ניהול כללי ← המרת טקסט לדיבור ← מנוע מועדף: שירותי דיבור של גוגל ← התקנת נתוני קול ← עברית.</div>');
+  if(!RA){const pa=app.querySelector('.paper');if(pg===0)pa.querySelector('.about').insertAdjacentHTML('afterend',lomdotTapHint(1));const h=pa.querySelector('h2');if(h)lomdotTapify(h);lomdotTapify(pa.querySelector('.text'))}
+}
+function paginate(st){
+  const N=units(st).length,starts=[];let a=0;
+  while(a<N){
+    starts.push(a);let b=a+1;
+    while(b<N){page(st,a,b+1,starts.length-1,0,true);if(!lomdotFits())break;b++}
+    a=b;
+  }
+  return starts;
+}
+function open(i,pg){
+  const same=S&&S.i===i;
+  S={i,mode:'read',t0:same&&S.t0?S.t0:Date.now(),pages:same&&S.pages?S.pages:null,pg:pg||0};
+  const st=LIST[i];
+  if(!S.pages)S.pages=paginate(st);
+  S.pg=Math.max(0,Math.min(S.pg,S.pages.length-1));
+  const n=S.pages.length,a=S.pages[S.pg],b=S.pg+1<n?S.pages[S.pg+1]:units(st).length;
+  page(st,a,b,S.pg,n,S.pg===n-1);
   scrollTo(0,0);
 }
+let rsz=0;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(S&&S.mode==='read'){const at=S.pages[S.pg];S.pages=null;open(S.i,0);const k=S.pages.findIndex((x,j)=>x<=at&&(j+1>=S.pages.length||S.pages[j+1]>at));if(k>0)open(S.i,k)}},250)});
 function quiz(){stop();S.mode='quiz';S.t0=S.t0||Date.now();S.q=0;S.ok=0;ask()}
 function ask(){
   const st=LIST[S.i],q=st.q[S.q];S.miss=false;S.lock=false;
   const opts=shuffle(q[1].map((t,i)=>({t,ok:i===q[2]})));
-  app.innerHTML=`<section class="band"><div class="wrap"><div class="top"><h2 class="ltitle">${st.t}</h2><button class="back" data-back="1">חזרה לסיפור</button></div>
+  app.innerHTML=`<section class="band"><div class="wrap"><div class="top"><h2 class="ltitle">${st.t}</h2><button class="back" data-back="1" data-bk="1">חזרה לסיפור</button></div>
   <div class="stage"><p class="ask">${q[0]}</p><div class="count">שאלה ${S.q+1} מתוך ${st.q.length}</div><div class="opts">${opts.map(o=>`<button class="opt" data-pick="${o.ok?1:0}">${o.t}</button>`).join('')}</div><div class="fb" id="fb"></div></div></div></section>`;
   if(!RA)lomdotTapify(app.querySelector('.ask'));
 }
@@ -139,17 +167,19 @@ function finish(){
   const res=lomdotAward(WHO,r*100,{subj:'עברית',lesson:st.t,sec:(Date.now()-S.t0)/1000});
   app.innerHTML=`<section class="band"><div class="wrap"><div class="stage">${kid(WHO,{cls:'cheer'}).replace('class="kid','style="height:160px;margin:0 auto" class="kid')}<p class="ask">סיימת את הסיפור "${st.t}"!</p><div class="stars">${'★'.repeat(n)}<s>${'★'.repeat(3-n)}</s></div>
   <p class="count">${S.ok} מתוך ${st.q.length} תשובות נכונות בניסיון הראשון.</p>
-  <div class="row">${S.i+1<LIST.length?`<button class="btn sun" data-open="${S.i+1}">לסיפור הבא</button>`:''}<button class="btn" data-home="1">לכל הסיפורים</button></div></div></div></section>`;
+  <div class="row">${S.i+1<LIST.length?`<button class="btn sun" data-open="${S.i+1}" data-fwd="1">לסיפור הבא</button>`:''}<button class="btn" data-home="1" data-bk="2">לכל הסיפורים</button></div></div></div></section>`;
   lomdotCelebrate({who:WHO,name:ME,res,svg:kid(WHO,{cls:'cheer'})});
 }
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.home)return home();
-  if(d.open!==undefined)return open(+d.open);
+  if(d.open!==undefined){if(S)S.pages=null;return open(+d.open)}
   if(d.read)return readAloud();
   if(d.stop)return stop();
-  if(d.fs){fs=Math.max(-3,Math.min(6,fs+ +d.fs));put('heb-fs-'+WHO,fs);document.querySelector('.text').style.fontSize=`calc(var(--fs,22px) + ${fs*2}px)`;return}
+  if(d.fs){fs=Math.max(-3,Math.min(6,fs+ +d.fs));put('heb-fs-'+WHO,fs);S.pages=null;return open(S.i,0)}
+  if(d.pgnext)return open(S.i,S.pg+1);
+  if(d.pgprev)return open(S.i,S.pg-1);
   if(d.quiz)return quiz();
-  if(d.back)return open(S.i);
+  if(d.back){const k=S.pages?S.pages.length-1:0;S.mode='read';return open(S.i,k)}
   if(d.pick!==undefined){if(S.lock)return;const fb=document.getElementById('fb');
     if(d.pick==='1'){S.lock=true;if(!S.miss)S.ok++;b.classList.add('good');fb.className='fb good';fb.textContent=['כל הכבוד!','נכון מאוד!','מצוין!'][S.q%3];
       setTimeout(()=>{S.q++;S.q<LIST[S.i].q.length?ask():finish()},1200)}

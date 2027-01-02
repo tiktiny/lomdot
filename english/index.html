@@ -135,6 +135,7 @@ button.toall{font:inherit;font-size:15px;cursor:pointer}
 <body>
 <div id="app"></div>
 <script src="../tts.js"></script>
+<script src="../fit.js"></script>
 <script src="../coins.js"></script>
 <script>
 {
@@ -289,7 +290,7 @@ function home(){
   S=null;
   const MAX=L.length*3,pct=Math.round(total()/MAX*100);
   app.innerHTML=`<section class="hero band"><div class="sunball"></div><div class="cloud" style="width:110px;height:40px;left:150px;top:30px;opacity:.55"></div><div class="cloud" style="width:70px;height:26px;left:110px;top:120px;opacity:.4"></div>
-  <div class="wrap"><div class="txt"><div class="toprow"><a class="toall" href="../?who=${WHO}">→ לכל המקצועות</a><a class="toall" href="../">לא ${ME}? החלפה</a></div><p class="hi">היי ${ME}! 👋</p><h1>אנגלית לכיתה ${GRADE}'</h1><p>${names(others())} ${others().includes('boy')?'לומדים':'לומדות'} איתך. ${L.length===5?'חמישה':'שלושה'} שיעורים: ${STEPS.map(x=>x[1]).join(', ')}, בקצב שלך.</p>
+  <div class="wrap"><div class="txt"><div class="toprow"><a class="toall" href="../?who=${WHO}" data-bk="3">→ לכל המקצועות</a><a class="toall" href="../">לא ${ME}? החלפה</a></div><p class="hi">היי ${ME}! 👋</p><h1>אנגלית לכיתה ${GRADE}'</h1><p>${names(others())} ${others().includes('boy')?'לומדים':'לומדות'} איתך. ${L.length===5?'חמישה':'שלושה'} שיעורים: ${STEPS.map(x=>x[1]).join(', ')}, בקצב שלך.</p>
   <div class="meter"><div class="bar"><i style="width:${pct}%"></i></div><span>${total()} כוכבים מתוך ${MAX}</span></div></div>${crew('')}</div></section>
   <section class="band"><div class="wrap">${hasTTS?'':'<div class="nosound">בדפדפן הזה אין השמעה. כדאי לפתוח את הלומדה בספארי או בכרום.</div>'}
   <div class="grid">${L.map((l,i)=>`<button class="lcard" data-start="${i}"><span class="ic" style="background:${l.c}">${l.icon}</span><span class="num">שיעור ${i+1}</span><h3>${l.t}</h3><span class="st">${stars(prog[i]||0)}</span></button>`).join('')}</div>
@@ -308,7 +309,7 @@ function loadStep(){
 function frame(inner,buddy=true){
   const l=L[S.li],k=STEPS[Math.min(S.step,STEPS.length-1)][0];
   app.innerHTML=`<section class="band"><div class="wrap">
-  <div class="top"><h2 class="ltitle">שיעור ${S.li+1}: ${l.t}</h2><button class="back" data-home="1">לכל השיעורים</button></div>
+  <div class="top"><h2 class="ltitle">שיעור ${S.li+1}: ${l.t}</h2><button class="back" data-home="1" data-bk="2">לכל השיעורים</button></div>
   <div class="steps">${STEPS.map((s,i)=>`<span class="${i<S.step?'done':i===S.step?'on':''}">${s[1]}</span>`).join('')}</div>
   <div class="stage${buddy?' hasb':''}"><div class="inner">${inner}</div>${buddy?`<div class="buddy" aria-live="polite"><div class="bub" id="bub">${S.i===0?start0(k):''}</div>${kid(WHO,{id:'tk',cls:S.i===0?'wave':''})}</div>`:''}</div></div></section>`;
 }
@@ -323,7 +324,7 @@ function q(){
   if(k==='learn'){
     frame(`<p class="ask">${G('הקשיבי, ואז הגידי את המילה בקול','הקשב, ואז הגד את המילה בקול')}</p>${cnt()}<span class="big">${pic(it[2])}</span><div class="word en">${it[0]}</div><div class="he" id="he"></div>${sayBtns(it[0])}
     <div class="row"><button class="btn" data-he="${it[1]}">מה זה בעברית?</button></div>
-    <div class="row">${S.i>0?'<button class="btn" data-prev="1">הקודם</button>':''}<button class="btn sun" data-next="1">${S.i<S.items.length-1?'הבא':'סיימתי, לתרגול!'}</button></div>`);
+    <div class="row">${S.i>0?'<button class="btn" data-prev="1" data-bk="1">הקודם</button>':''}<button class="btn sun" data-next="1" data-fwd="1">${S.i<S.items.length-1?'הבא':'סיימתי, לתרגול!'}</button></div>`);
     say(it[0]);
   }else if(k==='listen'||k==='read'){
     const opts=shuffle([it,...shuffle(S.W.filter(w=>w[0]!==it[0])).slice(0,3)]);
@@ -378,7 +379,7 @@ function next(){
   const h=others()[(S.li+S.step)%3];
   frame(`<div class="done"><div class="kids">${fig(h,{cls:'cheer'})}${fig(WHO,{cls:'cheer',d:.2})}</div><p class="ask">${KIDS[h].name}: "כל הכבוד, ${ME}! סיימת את השלב ${STEPS[S.step-1][1]}!"</p>
   ${k==='learn'?'':`<p class="count">${S.ok} מתוך ${S.items.length} נכון בניסיון הראשון</p>`}
-  <div class="row"><button class="btn sun" data-go="1">לשלב הבא: ${STEPS[S.step][1]}</button></div></div>`,false);
+  <div class="row"><button class="btn sun" data-go="1" data-fwd="1">לשלב הבא: ${STEPS[S.step][1]}</button></div></div>`,false);
 }
 function finish(){
   let sum=0;for(let i=1;i<STEPS.length;i++)sum+=S['s'+i];
@@ -387,7 +388,7 @@ function finish(){
   const nx=S.li+1<L.length;
   frame(`<div class="done">${crew('cheer')}<p class="ask">סיימת את שיעור ${S.li+1}, ${ME}!</p><div class="stars">${'★'.repeat(n)}<s>${'★'.repeat(3-n)}</s></div>
   <p class="count">${n===3?'עבודה מושלמת! כולם גאים בך.':n===2?'יפה מאוד! אפשר לחזור על השיעור כדי לקבל שלושה כוכבים.':'כדאי לחזור על השיעור עוד פעם. אנחנו איתך!'}</p>
-  <div class="row">${nx?`<button class="btn sun" data-start="${S.li+1}">לשיעור הבא</button>`:''}<button class="btn" data-start="${S.li}">שוב את השיעור הזה</button><button class="btn" data-home="1">לכל השיעורים</button></div></div>`,false);
+  <div class="row">${nx?`<button class="btn sun" data-start="${S.li+1}" data-fwd="1">לשיעור הבא</button>`:''}<button class="btn" data-start="${S.li}">שוב את השיעור הזה</button><button class="btn" data-home="1" data-bk="2">לכל השיעורים</button></div></div>`,false);
   say(`Great job, ${KIDS[WHO].en}!`);
   lomdotCelebrate({who:WHO,name:ME,res,svg:kid(WHO,{cls:'cheer'})});
 }

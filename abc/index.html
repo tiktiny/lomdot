@@ -69,6 +69,7 @@ button:focus-visible,a:focus-visible{outline:4px solid var(--b);outline-offset:2
 <body>
 <div id="app"></div>
 <script src="../tts.js"></script>
+<script src="../fit.js"></script>
 <script src="../kids.js"></script>
 <script src="../coins.js"></script>
 <script>
@@ -107,14 +108,14 @@ let S=null;
 
 function home(){
   stop();S=null;
-  app.innerHTML=`<section class="hero band"><div class="wrap"><div><a class="chip" href="../?who=boy">→ לדף הבית</a><h1>היי דויד! 👋</h1><p>בוא נכיר אותיות ומספרים בשלוש שפות.</p></div>${kid('boy',{cls:'wave'})}</div></section>
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div><a class="chip" href="../?who=boy" data-bk="3">→ לדף הבית</a><h1>היי דויד! 👋</h1><p>בוא נכיר אותיות ומספרים בשלוש שפות.</p></div>${kid('boy',{cls:'wave'})}</div></section>
   <section class="band"><div class="wrap"><div class="langs">${LANGS.map((L,li)=>`<div class="lang"><h2>${L.name}</h2><div class="big">${L.big}</div><div class="tiles">
    ${L.sets.map((st,si)=>`<button class="tile" data-learn="${li},${si}">${st.t}<span>${stars(prog[li*2+si]||0)}</span></button>`).join('')}
    <button class="tile" data-count="${li}">סופרים עד 20 🎵<span></span></button></div></div>`).join('')}</div>
   <p class="count" style="text-align:center">הקול מקריא כל אות וכל מספר. אם לא שומעים קול, כדאי לבדוק שהמכשיר לא על שקט.</p></div></section>`;
 }
-function head(L,t){return `<div class="top"><h2 class="ltitle">${L.name}: ${t}</h2><button class="back" data-home="1">חזרה</button></div>`}
-function noVoice(L){return voice(L.tts)?'':`<div class="nov">במכשיר הזה אין קול ב${L.voiceName}. אפשר להוסיף קול בהגדרות המכשיר.</div>`}
+function head(L,t){return `<div class="top"><h2 class="ltitle">${L.name}: ${t}</h2><button class="back" data-home="1" data-bk="2">חזרה</button></div>`}
+function noVoice(L){return voice(L.tts)?'':`<div class="nov">במכשיר הזה אין קול ב${L.voiceName}. לסבא: הגדרות ← ניהול כללי ← המרת טקסט לדיבור ← מנוע מועדף: שירותי דיבור של גוגל ← התקנת נתוני קול ← ${L.voiceName}.</div>`}
 function show(item,L){return `<div class="card ${L.cls}" data-again="1">${item.sym}</div>${item.n?dots(item.n):''}`}
 
 /* מכירים: אות אחרי אות */
@@ -122,7 +123,7 @@ function learn(li,si){S={li,si,i:0,mode:'learn'};drawLearn()}
 function drawLearn(){
   const L=LANGS[S.li],st=L.sets[S.si],it=st.items[S.i];
   app.innerHTML=`<section class="band"><div class="wrap">${head(L,st.t)}<div class="stage">${noVoice(L)}<div class="count">${S.i+1} מתוך ${st.items.length}</div>${show(it,L)}
-  <div class="row"><button class="btn" data-prev="1" aria-label="הקודם">→</button><button class="btn sun" data-again="1">🔊 שוב</button><button class="btn" data-next="1" aria-label="הבא">←</button></div>
+  <div class="row"><button class="btn" data-prev="1" data-bk="1" aria-label="הקודם">→</button><button class="btn sun" data-again="1">🔊 שוב</button><button class="btn" data-next="1" data-fwd="1" aria-label="הבא">←</button></div>
   <div class="row"><button class="btn main" data-game="1">בוא נשחק! 🎲</button></div><div class="pal">${kid('boy',{cls:'wave'})}</div></div></div></section>`;
   stop();say(it.say,L.tts);
 }
@@ -142,7 +143,7 @@ function finish(){
   const r=S.ok/S.order.length,n=r>=.8?3:r>=.5?2:1,k=S.li*2+S.si;prog[k]=Math.max(prog[k]||0,n);save();const res=lomdotAward('boy',r*100,{subj:'אותיות ומספרים',lesson:LANGS[S.li].name+' – '+LANGS[S.li].sets[S.si].t,sec:(Date.now()-S.t0)/1000});
   const L=LANGS[S.li];
   app.innerHTML=`<section class="band"><div class="wrap">${head(L,L.sets[S.si].t)}<div class="stage">${kid('boy',{cls:'cheer'}).replace('class="kid','style="height:160px;margin:0 auto" class="kid')}<p style="font-size:28px;font-weight:800">כל הכבוד, דויד!</p><div class="stars">${stars(n)}</div>
-  <div class="row"><button class="btn sun" data-game="1">עוד פעם</button><button class="btn" data-home="1">חזרה</button></div></div></div></section>`;
+  <div class="row"><button class="btn sun" data-game="1">עוד פעם</button><button class="btn" data-home="1" data-bk="2">חזרה</button></div></div></div></section>`;
   stop();say(L.bravo,L.tts);
   lomdotCelebrate({who:'boy',name:'דויד',res,svg:kid('boy',{cls:'cheer'}),btn:'יאללה!'});
 }
@@ -150,7 +151,7 @@ function finish(){
 function count(li){
   const L=LANGS[li],items=L.sets[1].items;S={li,mode:'count',i:0};
   app.innerHTML=`<section class="band"><div class="wrap">${head(L,'סופרים עד 20')}<div class="stage">${noVoice(L)}<div class="card ${L.cls}" id="cn">1</div><div id="cd">${dots(1)}</div><div class="name" id="cw"></div>
-  <div class="row"><button class="btn sun" data-count="${li}">🔁 מההתחלה</button><button class="btn" data-home="1">חזרה</button></div><div class="pal">${kid('boy',{cls:'wave'})}</div></div></div></section>`;
+  <div class="row"><button class="btn sun" data-count="${li}">🔁 מההתחלה</button><button class="btn" data-home="1" data-bk="2">חזרה</button></div><div class="pal">${kid('boy',{cls:'wave'})}</div></div></div></section>`;
   stop();const run=S;
   const step=i=>{if(S!==run||i>=items.length)return;const it=items[i];document.getElementById('cn').textContent=it.sym;document.getElementById('cd').innerHTML=dots(it.n);
     say(it.say,L.tts,()=>setTimeout(()=>step(i+1),250))};

@@ -80,6 +80,7 @@ a.card:hover{transform:translateY(-3px)}
 <div id="app"></div>
 <button class="kidbtn" id="kidbtn" type="button"></button>
 <script src="tts.js"></script>
+<script src="fit.js"></script>
 <script src="kids.js"></script>
 <script src="coins.js"></script>
 <script>
@@ -103,7 +104,7 @@ function who(){
   const last=get('lomdot-who');
   history.replaceState(null,'',location.pathname);
   app.innerHTML=`<section class="hero band"><div class="wrap" style="text-align:center"><h1>מי לומד היום?</h1><p>לוחצים על התמונה שלך ומתחילים.</p>
-  <div class="whogrid">${ORDER.map((k,i)=>`<button class="whob${k===last?' last':''}" data-who="${k}">${kid(k,{cls:k===last?'wave':'',d:i*.3})}<b>${KIDS[k].name}</b>${coinTag(k)}</button>`).join('')}</div></div></section>
+  <div class="whogrid">${ORDER.map((k,i)=>`<button class="whob${k===last?' last':''}" data-who="${k}"${k===last?' data-fwd="1"':''}>${kid(k,{cls:k===last?'wave':'',d:i*.3})}<b>${KIDS[k].name}</b>${coinTag(k)}</button>`).join('')}</div></div></section>
   <section class="band"><div class="wrap"><div class="fam"><span class="cheerbub">איזה כיף שאתם לומדים! 👏</span><h2>כל המשפחה מעודדת</h2><p>אבא, אמא, סבא וסבתא שמחים בכל לומדון שאתם מרוויחים.</p>
   <div class="famrow">${ADULT_ORDER.map((a,i)=>`<figure>${adult(a,{d:i*.2})}<figcaption>${ADULTS[a].name}</figcaption></figure>`).join('')}</div></div>
   <p class="log">📒 הלומדה שומרת יומן פעילות ומדווחת לסבא יובל: מה למדתם, כמה זמן, מתי וכמה לומדונים קיבלתם.</p>
@@ -117,7 +118,7 @@ function subjects(k){
    ?`<a class="card" href="abc/?who=boy"><span class="ic" style="background:#fff1c9;color:#b07d00">אA</span><h2>אותיות ומספרים</h2><span>עברית, אנגלית ורוסית · <b class="st">★ ${stars('abc-progress',k)}</b></span></a>`
    :SUBJ.map(s=>{const h=s.href(k);const inner=`<span class="ic" style="background:${s.bg};color:${s.fg}">${s.ic}</span><h2>${s.t}</h2><span>${s.d(k)}${h&&s.key?` · <b class="st">★ ${stars(s.key,k)}</b>`:''}</span>`;
      return h?`<a class="card" href="${h}?who=${k}">${inner}</a>`:`<div class="card soon">${inner}</div>`}).join('');
-  app.innerHTML=`<section class="hero band"><div class="wrap"><div class="top"><span></span><button class="chip" data-back="1">לא ${n}? החלפה</button></div>
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div class="top"><span></span><button class="chip" data-back="1" data-bk="1">לא ${n}? החלפה</button></div>
   <div class="me">${kid(k,{cls:'wave'})}<div><h1>היי ${n}! 👋</h1><p>מה לומדים היום?</p><p style="margin-top:8px">${coinTag(k)}</p></div></div></div></section>
   <section class="band"><div class="wrap"><div class="grid">${cards}</div><p class="foot">אפשר לחזור לכל מקצוע מתי שרוצים. הכוכבים נשמרים במכשיר הזה.</p></div></section>`;
 }
