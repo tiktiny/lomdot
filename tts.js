@@ -4,6 +4,15 @@
 (function(){
 const C=window.Capacitor;
 if(!C||!(C.isNativePlatform?C.isNativePlatform():C.platform==='android'))return;
+/* באפליקציה ישנה (לפני גרסה 4 של קובץ ההתקנה) אין את מנוע ההקראה – מציגים לסבא הודעה להתקין מחדש */
+if(C.isPluginAvailable&&!C.isPluginAvailable('TextToSpeech')){
+  const show=()=>{if(document.getElementById('needapk'))return;const d=document.createElement('div');d.id='needapk';
+    d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:70;background:#ffecea;color:#8a2a20;border-bottom:2px solid #ffc9c2;font:600 15px/1.4 Rubik,Arial,sans-serif;padding:8px 14px;text-align:center;direction:rtl';
+    d.textContent='לסבא: בטאבלט הזה מותקנת גרסה ישנה של האפליקציה, ולכן אין קול. צריך להוריד שוב את קובץ ההתקנה מהקישור ולהתקין מעל הקיימת.';
+    document.body.appendChild(d)};
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show):show();
+  return;
+}
 let T=null;
 try{T=C.registerPlugin?C.registerPlugin('TextToSpeech'):(C.Plugins&&C.Plugins.TextToSpeech)}catch(e){}
 if(!T)return;
