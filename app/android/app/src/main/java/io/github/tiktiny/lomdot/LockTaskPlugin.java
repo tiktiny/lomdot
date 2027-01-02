@@ -18,7 +18,7 @@ public class LockTaskPlugin extends Plugin {
     public void start(PluginCall call) {
         Activity a = getActivity();
         a.runOnUiThread(() -> {
-            try { a.startLockTask(); call.resolve(); }
+            try { a.startLockTask(); if (a instanceof MainActivity) ((MainActivity) a).applyKidsMode(true); call.resolve(); }
             catch (Exception e) { call.reject("lock failed"); }
         });
     }
@@ -27,7 +27,7 @@ public class LockTaskPlugin extends Plugin {
     public void stop(PluginCall call) {
         Activity a = getActivity();
         a.runOnUiThread(() -> {
-            try { a.stopLockTask(); call.resolve(); }
+            try { a.stopLockTask(); if (a instanceof MainActivity) ((MainActivity) a).applyKidsMode(false); call.resolve(); }
             catch (Exception e) { call.reject("unlock failed"); }
         });
     }
