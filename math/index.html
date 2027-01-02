@@ -23,6 +23,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .meter{margin-top:14px;display:flex;gap:10px;align-items:center;font-weight:500}
 .meter .bar{flex:0 1 240px;height:12px;background:rgba(255,255,255,.35);border-radius:9px;overflow:hidden}
 .meter .bar i{display:block;height:100%;background:var(--sun)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.tab{font:700 18px Rubik,Arial,sans-serif;padding:10px 18px;border-radius:14px;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.25);color:inherit;cursor:pointer;min-height:46px}.tab.on{background:#fff;color:var(--ink);border-color:#fff}
+.mtab{display:grid;gap:4px;margin:10px auto;max-width:100%;overflow-x:auto;font-weight:700}.mrow{display:flex;gap:4px;justify-content:center}.mrow b{min-width:44px;color:var(--mute)}.mrow span{min-width:38px;padding:4px 2px;background:#eef6f1;border-radius:8px;font-size:17px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
 .lcard{background:#fff;border-radius:22px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;text-align:start;box-shadow:0 6px 0 var(--line);border:2px solid var(--line)}
 .lcard .ic{grid-row:span 3;width:84px;height:76px;border-radius:18px;display:grid;place-items:center;background:#e4f6ec}
@@ -209,30 +211,70 @@ const HODAYA=[
     return input(`${item} עולה ${P} ₪, ויש ${p}% הנחה. כמה צריך לשלם?`,`<div class="math"><span>${P} − ${p}%</span><span>=</span><input class="inp" id="in" inputmode="numeric" aria-label="מחיר" style="width:3em"><span>₪</span></div>`,{v},`ההנחה היא ${p}% מ-${P}. כמה זה בשקלים?`)}}
 ];
 const LV={talia:{L:TALIA,title:'שברים מעורבים',grade:'ד'},noya:{L:NOYA,title:'חשבון לכיתה א\'',grade:'א'},hodaya:{L:HODAYA,title:'משמעות האחוז',grade:'ו'}};
-const L=LV[WHO].L;
-const STEPS=8;
+/* לוח הכפל בעל פה: נויה עד 100, הודיה וטליה עד 400 (עד 20 × 20) */
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const mulHint=(a,b)=>{
+  if(a<=10&&b<=10)return `קפיצות של ${b}: `+range(1,a).map(i=>i*b).join(', ');
+  const t=Math.max(a,b),o=Math.min(a,b);
+  return `פרקי לעשרות: ${t} × ${o} = 10 × ${o} + ${t-10} × ${o} = ${10*o} + ${(t-10)*o}`;
+};
+const mulTable=(tabs,maxB)=>`<div class="mtab" dir="ltr">${tabs.map(a=>`<div class="mrow"><b>${a}×</b>${range(1,maxB).map(b=>`<span>${a*b}</span>`).join('')}</div>`).join('')}</div>`;
+function mulLesson(t,tabs,maxB,expl,ex,showTable=true){
+  let last='';
+  return {t,ex,steps:12,mul:1,pic:showTable?mulTable(tabs,maxB):'',expl,
+    gen(){
+      let a,b,k=0;do{a=pick(tabs);b=rnd(1,maxB);k++}while((`${a}x${b}`===last||a*b>400)&&k<20);last=`${a}x${b}`;
+      if(Math.random()<.5)[a,b]=[b,a];
+      if(Math.random()<.2)return input('מה המספר החסר?',`<div class="math"><span>${a} ×</span><input class="inp" id="in" inputmode="numeric" aria-label="המספר החסר"><span>= ${a*b}</span></div>`,{v:b},`איזה מספר כפול ${a} נותן ${a*b}? `+mulHint(a,b));
+      return input('כמה זה? עני בעל פה',`<div class="math"><span>${a} × ${b}</span><span>=</span><input class="inp" id="in" inputmode="numeric" aria-label="תשובה" style="width:3em"></div>`,{v:a*b},mulHint(a,b));
+    }};
+}
+const SMALL=`<b>כפל</b> זה חיבור של אותו מספר כמה פעמים: 3 × 4 = 4 + 4 + 4 = <b>12</b>.<br>לומדים בעל פה: קוראים את השורות בקול כמה פעמים, ואז מתרגלים בלי להסתכל.`;
+const BIG=`במספרים גדולים מ-10 <b>מפרקים לעשרות</b>: 14 × 7 = 10 × 7 + 4 × 7 = 70 + 28 = <b>98</b>.<br>קוראים את השורות בקול, ואז מתרגלים בעל פה.`;
+const MUL_NOYA=[
+  mulLesson('לוח הכפל: 2, 5 ו-10',[2,5,10],10,SMALL,'5 × 2'),
+  mulLesson('לוח הכפל: 3 ו-4',[3,4],10,SMALL,'3 × 4'),
+  mulLesson('לוח הכפל: 6 ו-7',[6,7],10,SMALL,'6 × 7'),
+  mulLesson('לוח הכפל: 8 ו-9',[8,9],10,SMALL,'8 × 9'),
+  mulLesson('כל לוח הכפל עד 100',range(1,10),10,`עכשיו מערבבים את כל הלוח, עד 10 × 10 = <b>100</b>.<br>נסי לענות מהר, בלי לספור באצבעות.`,'10 × 10',false)
+];
+const MUL_BIG=[
+  mulLesson('לוח הכפל עד 100',range(2,10),10,`חוזרים על כל לוח הכפל הרגיל, עד 10 × 10 = <b>100</b>.<br>צריך לדעת אותו בעל פה, מהר ובלי לחשוב.`,'7 × 8'),
+  mulLesson('לוח הכפל של 11 ו-12',[11,12],20,BIG,'12 × 7'),
+  mulLesson('לוח הכפל של 13, 14 ו-15',[13,14,15],20,BIG,'14 × 7'),
+  mulLesson('לוח הכפל של 16 עד 20',[16,17,18,19,20],20,BIG,'18 × 6'),
+  mulLesson('כל לוח הכפל עד 400',range(2,20),20,`עכשיו מערבבים הכול, עד 20 × 20 = <b>400</b>.<br>מה שיודעים – עונים מהר. מה שלא – מפרקים לעשרות.`,'20 × 20',false)
+];
+const MUL={noya:MUL_NOYA,talia:MUL_BIG,hodaya:MUL_BIG}[WHO];
+const NB=LV[WHO].L.length;
+const L=LV[WHO].L.concat(MUL);
+let TAB=0;try{TAB=+localStorage.getItem('math-tab-'+WHO)||0}catch(e){}
+const setTab=t=>{TAB=t;try{localStorage.setItem('math-tab-'+WHO,t)}catch(e){}};
+const NS=()=>L[S.li].steps||8;
 const PRAISE=[`כל הכבוד, ${ME}!`,'מצוין!','יפה מאוד!','נהדר!','איזו אלופה!'];
 const stars=n=>'<b>★</b>'.repeat(n)+'★'.repeat(3-n);
-const total=()=>L.reduce((s,_,i)=>s+(prog[i]||0),0);
+const idx=()=>TAB?range(NB,L.length-1):range(0,NB-1);
+const total=()=>idx().reduce((s,i)=>s+(prog[i]||0),0);
 function home(){
-  S=null;const pct=Math.round(total()/15*100);
-  app.innerHTML=`<section class="hero band"><div class="wrap"><div><a class="chip" href="../?who=${WHO}" data-bk="3">→ לכל המקצועות</a><h1>${LV[WHO].title}</h1><p>היי ${ME}! חמישה שיעורים קצרים לכיתה ${LV[WHO].grade}'. בכל שיעור הסבר קטן ושמונה תרגילים עם ציורים.</p>
-  <div class="meter"><div class="bar"><i style="width:${pct}%"></i></div><span>${total()} כוכבים מתוך 15</span></div></div>${kid(WHO,{cls:'wave'})}</div></section>
-  <section class="band"><div class="wrap"><div class="grid">${L.map((l,i)=>`<button class="lcard" data-start="${i}"><span class="ic"><span class="math" style="font-size:24px">${l.ex}</span></span><span class="num">שיעור ${i+1}</span><h3>${l.t}</h3><span class="st">${stars(prog[i]||0)}</span></button>`).join('')}</div>
+  S=null;const ids=idx(),max=ids.length*3,pct=Math.round(total()/max*100);
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div><a class="chip" href="../?who=${WHO}" data-bk="3">→ לכל המקצועות</a><h1>${TAB?'לוח הכפל':LV[WHO].title}</h1><p>${TAB?`היי ${ME}! לומדים את לוח הכפל בעל פה, עד ${WHO==='noya'?100:400}. בכל שיעור טבלה לקריאה ושנים עשר תרגילים.`:`היי ${ME}! חמישה שיעורים קצרים לכיתה ${LV[WHO].grade}'. בכל שיעור הסבר קטן ושמונה תרגילים עם ציורים.`}</p>
+  <div class="tabs"><button class="tab${TAB?'':' on'}" data-tab="0">שיעורי כיתה ${LV[WHO].grade}'</button><button class="tab${TAB?' on':''}" data-tab="1">✖️ לוח הכפל בעל פה</button></div>
+  <div class="meter"><div class="bar"><i style="width:${pct}%"></i></div><span>${total()} כוכבים מתוך ${max}</span></div></div>${kid(WHO,{cls:'wave'})}</div></section>
+  <section class="band"><div class="wrap"><div class="grid">${ids.map(i=>[L[i],i]).map(([l,i])=>`<button class="lcard" data-start="${i}"><span class="ic"><span class="math" style="font-size:24px">${l.ex}</span></span><span class="num">שיעור ${i-(i>=NB?NB:0)+1}</span><h3>${l.t}</h3><span class="st">${stars(prog[i]||0)}</span></button>`).join('')}</div>
   <p class="foot">כדאי לעשות שיעור אחד ביום. התרגילים משתנים בכל פעם, אז אפשר לחזור כמה שרוצים.</p></div></section>`;
 }
 let S=null;
 function frame(inner,buddy=true,msg=''){
   const l=L[S.li];
-  app.innerHTML=`<section class="band"><div class="wrap"><div class="top"><h2 class="ltitle">שיעור ${S.li+1}: ${l.t}</h2><button class="back" data-home="1" data-bk="2">לכל השיעורים</button></div>
+  app.innerHTML=`<section class="band"><div class="wrap"><div class="top"><h2 class="ltitle">${S.li>=NB?'לוח הכפל – ':''}שיעור ${S.li-(S.li>=NB?NB:0)+1}: ${l.t}</h2><button class="back" data-home="1" data-bk="2">לכל השיעורים</button></div>
   <div class="stage${buddy?'':' nob'}"><div>${inner}</div>${buddy?`<div class="buddy" aria-live="polite"><div class="bub" id="bub">${msg}</div>${kid(WHO,{id:'tk'})}</div>`:''}</div></div></section>`;
 }
-function start(li){S={li,i:0,ok:0,t0:Date.now()};const l=L[li];
+function start(li){setTab(li>=NB?1:0);S={li,i:0,ok:0,t0:Date.now()};const l=L[li];
   frame(`<p class="ask">${l.t}</p><div class="expl">${l.expl}</div>${l.pic}<div class="math">${l.ex}</div><div class="row"><button class="btn sun" data-go="1" data-fwd="1">בואי נתרגל!</button></div>`,true,'בואי נלמד!');
 }
 function q(){
   const t=L[S.li].gen();S.t=t;S.miss=false;S.lock=false;
-  const cnt=`<div class="count">תרגיל ${S.i+1} מתוך ${STEPS}</div>`;
+  const cnt=`<div class="count">תרגיל ${S.i+1} מתוך ${NS()}</div>`;
   const body=`<p class="ask">${t.ask} <button class="say" data-sayhe="${t.ask.replace(/"/g,'')}" aria-label="הקראה">🔊</button></p>${cnt}${t.show}`+
    (t.opts?`<div class="opts" style="${t.opts.length===3?'grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px':''}">${t.opts.map(o=>`<button class="opt" data-pick="${o.ok?1:0}">${o.html}</button>`).join('')}</div>`:'')+t.extra;
   frame(`${body}<div class="hintbox" id="hn"></div><div class="fb" id="fb"></div>${t.opts?'':`<div class="row"><button class="btn" data-hint="1">רמז</button><button class="btn main" data-check="1">בדיקה</button></div>`}`,true,S.i===0?'בהצלחה!':'');
@@ -249,15 +291,16 @@ function check(){
   else{const w=val('iw'),n=val('in');if(isNaN(w)||isNaN(n))return bad('כתבי את השלמים ואת המונה');
     if(w===a.w&&n===a.n)good();else if(w*a.d+n===a.w*a.d+a.n)bad('נכון בערך, אבל המונה צריך להיות קטן מהמכנה');else bad()}
 }
-function next(){S.i++;if(S.i<STEPS)return q();finish()}
+function next(){S.i++;if(S.i<NS())return q();finish()}
 function finish(){
-  const r=S.ok/STEPS,n=r>=.85?3:r>=.6?2:1;prog[S.li]=Math.max(prog[S.li]||0,n);save();const res=lomdotAward(WHO,r*100,{subj:'חשבון',lesson:L[S.li].t,sec:(Date.now()-S.t0)/1000});const nx=S.li+1<L.length;
-  frame(`<div class="done">${kid(WHO,{cls:'cheer'}).replace('class="kid','style="height:170px;margin:0 auto" class="kid')}<p class="ask">סיימת את שיעור ${S.li+1}, ${ME}!</p><div class="stars">${'★'.repeat(n)}<s>${'★'.repeat(3-n)}</s></div>
-  <p class="count">${S.ok} מתוך ${STEPS} נכון בניסיון הראשון. ${n===3?'עבודה מושלמת!':'אפשר לחזור על השיעור ולקבל עוד כוכבים.'}</p>
+  const r=S.ok/NS(),n=r>=.85?3:r>=.6?2:1;prog[S.li]=Math.max(prog[S.li]||0,n);save();const res=lomdotAward(WHO,r*100,{subj:S.li>=NB?'לוח הכפל':'חשבון',lesson:L[S.li].t,sec:(Date.now()-S.t0)/1000});const nx=S.li+1<(S.li>=NB?L.length:NB);
+  frame(`<div class="done">${kid(WHO,{cls:'cheer'}).replace('class="kid','style="height:170px;margin:0 auto" class="kid')}<p class="ask">סיימת את שיעור ${S.li-(S.li>=NB?NB:0)+1}, ${ME}!</p><div class="stars">${'★'.repeat(n)}<s>${'★'.repeat(3-n)}</s></div>
+  <p class="count">${S.ok} מתוך ${NS()} נכון בניסיון הראשון. ${n===3?'עבודה מושלמת!':'אפשר לחזור על השיעור ולקבל עוד כוכבים.'}</p>
   <div class="row">${nx?`<button class="btn sun" data-start="${S.li+1}" data-fwd="1">לשיעור הבא</button>`:''}<button class="btn" data-start="${S.li}">שוב את השיעור הזה</button><button class="btn" data-home="1" data-bk="2">לכל השיעורים</button></div></div>`,false);
   lomdotCelebrate({who:WHO,name:ME,res,svg:kid(WHO,{cls:'cheer'})});
 }
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab!==undefined){setTab(+d.tab);return home()}
   if(d.start!==undefined)return start(+d.start);
   if(d.home)return home();
   if(d.go)return q();
