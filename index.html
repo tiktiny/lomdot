@@ -106,7 +106,7 @@ function who(){
   history.replaceState(null,'',location.pathname);
   app.innerHTML=`<section class="hero band"><div class="wrap" style="text-align:center"><h1>מי לומד היום?</h1><p>לוחצים על התמונה שלך ומתחילים.</p>
   <div class="whogrid">${ORDER.map((k,i)=>`<button class="whob${k===last?' last':''}" data-who="${k}"${k===last?' data-fwd="1"':''}>${kid(k,{cls:k===last?'wave':'',d:i*.3})}<b>${KIDS[k].name}</b>${coinTag(k)}</button>`).join('')}</div></div></section>
-  <section class="band"><div class="wrap"><div class="fam"><span class="cheerbub">איזה כיף שאתם לומדים! 👏</span><h2>כל המשפחה מעודדת</h2><p>אבא, אמא, סבא וסבתא שמחים בכל לומדון שאתם מרוויחים.</p>
+  <section class="band"><div class="wrap"><div class="fam"><span class="cheerbub">איזה כיף שאתם לומדים! 👏</span><h2>כל המשפחה מעודדת</h2><p>אבא, אמא, סבים, סבתות, דוד ודודה שמחים בכל לומדון שאתם מרוויחים.</p>
   <div class="famrow">${ADULT_ORDER.map((a,i)=>`<figure>${adult(a,{d:i*.2})}<figcaption>${ADULTS[a].name}</figcaption></figure>`).join('')}</div></div>
   <p class="log">📒 הלומדה שומרת יומן פעילות ומדווחת לסבא יובל: מה למדתם, כמה זמן, מתי וכמה לומדונים קיבלתם.</p>
   <p class="foot">ציון 100 בשיעור = 10 לומדונים. ציון נמוך יותר = פחות, ומתחת ל-70 יורדים לומדונים. כל שיעור נוסף באותו יום נותן בונוס. עובד בכרום ובספארי, במחשב, באייפד ובטלפון.</p></div></section>`;
