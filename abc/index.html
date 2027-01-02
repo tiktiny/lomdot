@@ -123,7 +123,7 @@ function show(item,L){return `<div class="card ${L.cls}" data-again="1">${item.s
 function learn(li,si){S={li,si,i:0,mode:'learn'};drawLearn()}
 function drawLearn(){
   const L=LANGS[S.li],st=L.sets[S.si],it=st.items[S.i];
-  app.innerHTML=`<section class="band"><div class="wrap">${head(L,st.t)}<div class="stage">${noVoice(L)}<div class="count">${S.i+1} מתוך ${st.items.length}</div>${show(it,L)}
+  app.innerHTML=`<section class="band"><div class="wrap">${head(L,st.t)}<div class="stage">${noVoice(L)}${lomdotProg(S.i+1,st.items.length,'אות')}${show(it,L)}
   <div class="row"><button class="btn" data-prev="1" data-bk="1" aria-label="הקודם">→</button><button class="btn sun" data-again="1">🔊 שוב</button><button class="btn" data-next="1" data-fwd="1" aria-label="הבא">←</button></div>
   <div class="row"><button class="btn main" data-game="1">בוא נשחק! 🎲</button></div><div class="pal">${kid('boy',{cls:'wave'})}</div></div></div></section>`;
   stop();say(it.say,L.tts);
@@ -136,7 +136,7 @@ function game(){
 function nextQ(){
   const L=LANGS[S.li],st=L.sets[S.si],it=S.order[S.q];S.miss=false;S.lock=false;S.it=it;
   const opts=shuffle([it,...shuffle(st.items.filter(x=>x!==it)).slice(0,2)]);
-  app.innerHTML=`<section class="band"><div class="wrap">${head(L,st.t+' – משחק')}<div class="stage">${noVoice(L)}<p style="font-size:24px;font-weight:700;margin:0">איפה ${L.id==='he'?'':'ה'}...? <button class="btn sun" data-again="1" style="min-height:48px;font-size:20px">🔊 שוב</button></p><div class="count">${S.q+1} מתוך ${S.order.length}</div>
+  app.innerHTML=`<section class="band"><div class="wrap">${head(L,st.t+' – משחק')}<div class="stage">${noVoice(L)}<p style="font-size:24px;font-weight:700;margin:0">איפה ${L.id==='he'?'':'ה'}...? <button class="btn sun" data-again="1" style="min-height:48px;font-size:20px">🔊 שוב</button></p>${lomdotProg(S.q+1,S.order.length,'שאלה')}
   <div class="opts">${opts.map(o=>`<button class="opt ${L.id==='he'?'':'ltr'}" data-pick="${o===it?1:0}">${o.sym.slice(0,L.id==='he'?1:2)}</button>`).join('')}</div><div class="pal">${kid('boy',{id:'dk'})}</div></div></div></section>`;
   stop();say(it.say,L.tts);
 }

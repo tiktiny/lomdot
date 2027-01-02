@@ -7,7 +7,11 @@
 (function(){
 const BAR=72,MIN=.5;
 const st=document.createElement('style');
-st.textContent=`html,body{height:100%;overflow:hidden!important}
+st.textContent=`.lprog{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;max-width:440px;margin:6px auto;flex:1 1 180px}
+.lprog b{font:700 17px/1.2 Rubik,"Segoe UI",Arial,sans-serif;color:#4a5578}
+.lbar{width:100%;height:14px;background:#e7eef9;border-radius:9px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(27,36,64,.12);direction:rtl}
+.lbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#2c6fe0,#35b36b);transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+html,body{height:100%;overflow:hidden!important}
 #app{transform-origin:top center;padding-bottom:0}
 body::after{content:'';display:block;height:${BAR}px}
 .lnav{position:fixed;left:0;right:0;bottom:0;z-index:60;direction:rtl;display:flex;justify-content:space-between;align-items:center;gap:12px;
@@ -61,6 +65,15 @@ function fit(){
 }
 const later=()=>{if(!raf)raf=requestAnimationFrame(fit)};
 /* כמה גובה יש למסך בלי הקטנה – לחלוקת סיפור לעמודים */
+
+/* מונה וסרגל התקדמות בכל לומדה: "תרגיל 3 מתוך 12", והסרגל קופץ קדימה עם כל תרגיל */
+let lpPrev={t:0,w:0};
+window.lomdotProg=(cur,total,word)=>{
+  const w=total?Math.min(100,Math.round(cur/total*1000)/10):0,from=(lpPrev.t===total&&lpPrev.w<=w)?lpPrev.w:Math.max(0,w-100/(total||1));
+  if(total)lpPrev={t:total,w};
+  setTimeout(()=>document.querySelectorAll('.lbar i[data-w]').forEach(e=>{e.style.width=e.dataset.w+'%'}),40);
+  return `<div class="lprog"><b>${total?`${word||'תרגיל'} ${cur} מתוך ${total}`:'&nbsp;'}</b><div class="lbar" role="progressbar" aria-valuenow="${cur}" aria-valuemax="${total}"><i style="width:${from}%" data-w="${w}"></i></div></div>`;
+};
 window.lomdotFits=()=>{if(!app)return true;app.style.zoom='';app.style.height='';app.style.overflow='';return app.scrollHeight<=innerHeight-nav.offsetHeight};
 window.lomdotRefit=later;
 function boot(){

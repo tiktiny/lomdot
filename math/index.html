@@ -274,7 +274,7 @@ function start(li){setTab(li>=NB?1:0);S={li,i:0,ok:0,t0:Date.now()};const l=L[li
 }
 function q(){
   const t=L[S.li].gen();S.t=t;S.miss=false;S.lock=false;
-  const cnt=`<div class="count">תרגיל ${S.i+1} מתוך ${NS()}</div>`;
+  const cnt=lomdotProg(S.i+1,NS(),'תרגיל');
   const body=`<p class="ask">${t.ask} <button class="say" data-sayhe="${t.ask.replace(/"/g,'')}" aria-label="הקראה">🔊</button></p>${cnt}${t.show}`+
    (t.opts?`<div class="opts" style="${t.opts.length===3?'grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px':''}">${t.opts.map(o=>`<button class="opt" data-pick="${o.ok?1:0}">${o.html}</button>`).join('')}</div>`:'')+t.extra;
   frame(`${body}<div class="hintbox" id="hn"></div><div class="fb" id="fb"></div>${t.opts?'':`<div class="row"><button class="btn" data-hint="1">רמז</button><button class="btn main" data-check="1">בדיקה</button></div>`}`,true,S.i===0?'בהצלחה!':'');

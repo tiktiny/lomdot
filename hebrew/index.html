@@ -128,7 +128,7 @@ const UN=new Map();
 function units(st){if(UN.has(st))return UN.get(st);const u=[];st.p.forEach((x,pi)=>x.split(/(?<=[.!?:״”])\s+(?=\S)/).forEach(t=>u.push({pi,t})));UN.set(st,u);return u}
 const paras=us=>{let h='',cur=-1;us.forEach(u=>{if(u.pi!==cur){if(cur>=0)h+='</p>';h+='<p>';cur=u.pi}else h+=' ';h+=u.t});return h+(cur>=0?'</p>':'')};
 function page(st,a,b,pg,n,last){
-  const nav=`<div class="row pgrow">${pg>0?'<button class="btn" data-pgprev="1" data-bk="1">→ העמוד הקודם</button>':''}<span class="pgn">עמוד ${pg+1} מתוך ${n||'…'}</span>${last?'<button class="btn main" data-quiz="1" data-fwd="1">סיימתי לקרוא – לשאלות</button>':'<button class="btn sun" data-pgnext="1" data-fwd="1">העמוד הבא ←</button>'}</div>`;
+  const nav=`<div class="row pgrow">${pg>0?'<button class="btn" data-pgprev="1" data-bk="1">→ העמוד הקודם</button>':''}${lomdotProg(pg+1,n?n+st.q.length:0,'דף')}${last?'<button class="btn main" data-quiz="1" data-fwd="1">סיימתי לקרוא – לשאלות</button>':'<button class="btn sun" data-pgnext="1" data-fwd="1">העמוד הבא ←</button>'}</div>`;
   app.innerHTML=`<section class="band story"><div class="wrap"><div class="top"><button class="back" data-home="1" data-bk="2">לכל הסיפורים</button><div class="tools">${RA?'<button class="tool" data-read="1">🔊 הקראה</button><button class="tool" data-stop="1">עצירה</button>':''}<button class="tool" data-fs="-1" aria-label="אותיות קטנות יותר">א-</button><button class="tool" data-fs="1" aria-label="אותיות גדולות יותר">א+</button></div></div>
   <article class="paper">${pg===0?`<div class="about">${st.ic} ${st.about}</div><h2>${st.t}</h2>`:`<div class="about">${st.ic} ${st.t}</div>`}<div class="text" style="font-size:calc(var(--fs,22px) + ${fs*2}px)">${paras(units(st).slice(a,b))}</div>
   ${last&&st.src?`<p class="src">מקור: ${st.src}</p>`:''}${nav}</article></div></section>`;
@@ -160,7 +160,7 @@ function ask(){
   const st=LIST[S.i],q=st.q[S.q];S.miss=false;S.lock=false;
   const opts=shuffle(q[1].map((t,i)=>({t,ok:i===q[2]})));
   app.innerHTML=`<section class="band"><div class="wrap"><div class="top"><h2 class="ltitle">${st.t}</h2><button class="back" data-back="1" data-bk="1">חזרה לסיפור</button></div>
-  <div class="stage"><p class="ask">${q[0]}</p><div class="count">שאלה ${S.q+1} מתוך ${st.q.length}</div><div class="opts">${opts.map(o=>`<button class="opt" data-pick="${o.ok?1:0}">${o.t}</button>`).join('')}</div><div class="fb" id="fb"></div></div></div></section>`;
+  <div class="stage"><p class="ask">${q[0]}</p>${lomdotProg(S.pages.length+S.q+1,S.pages.length+st.q.length,'דף')}<div class="opts">${opts.map(o=>`<button class="opt" data-pick="${o.ok?1:0}">${o.t}</button>`).join('')}</div><div class="fb" id="fb"></div></div></div></section>`;
   if(!RA)lomdotTapify(app.querySelector('.ask'));
 }
 function finish(){

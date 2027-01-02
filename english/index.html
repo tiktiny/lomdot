@@ -246,7 +246,7 @@ function home(){
 }
 
 let S=null;
-function start(li){S={li,step:0,t0:Date.now()};loadStep()}
+function start(li){S={li,step:0,t0:Date.now()};const l=L[li],W=RS(l.words);S.lens=STEPS.map(x=>{const k=x[0];return k==='build'?RS(l.sent).length:k==='sound'?l.snd.items.length:k==='spell'?Math.min(6,W.length):W.length});loadStep()}
 function loadStep(){
   const l=L[S.li],k=STEPS[S.step][0];
   const W=RS(l.words);S.W=W;
@@ -266,7 +266,7 @@ function react(type,msg){
   if(t){t.classList.remove('cheer','think','wave');void t.getBoundingClientRect();t.classList.add(type)}
   if(b)b.textContent=msg;
 }
-const cnt=()=>`<div class="count">${S.i+1} מתוך ${S.items.length}</div>`;
+const cnt=()=>{const tot=S.lens.reduce((a,b)=>a+b,0),done=S.lens.slice(0,S.step).reduce((a,b)=>a+b,0);return lomdotProg(done+S.i+1,tot,'תרגיל')};
 function q(){
   const k=STEPS[S.step][0],it=S.items[S.i],l=L[S.li];S.miss=false;S.lock=false;
   if(k==='learn'){
