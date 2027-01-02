@@ -116,7 +116,7 @@ function subjects(k){
   history.replaceState(null,'','?who='+k);
   const n=KIDS[k].name,boy=k==='boy';
   const cards=boy
-   ?`<a class="card" href="abc/?who=boy"><span class="ic" style="background:#fff1c9;color:#b07d00">אA</span><h2>אותיות ומספרים</h2><span>עברית, אנגלית ורוסית · <b class="st">★ ${stars('abc-progress',k)}</b></span></a>`
+   ?`<a class="card" href="abc/?who=boy"><span class="ic" style="background:#fff1c9;color:#b07d00">אA</span><h2>אותיות ומספרים</h2><span>עברית, אנגלית ורוסית · <b class="st">★ ${stars('abc-progress',k)}</b></span></a>`+`<a class="card" href="hebrew/?who=boy"><span class="ic" style="background:#ffe1d6;color:#c8492c">אב</span><h2>סיפורי צדיקים</h2><span>סיפורים קצרים בהקראה · <b class="st">★ ${stars('heb-progress',k)}</b></span></a>`
    :SUBJ.map(s=>{const h=s.href(k);const inner=`<span class="ic" style="background:${s.bg};color:${s.fg}">${s.ic}</span><h2>${s.t}</h2><span>${s.d(k)}${h&&s.key?` · <b class="st">★ ${stars(s.key,k)}</b>`:''}</span>`;
      return h?`<a class="card" href="${h}?who=${k}">${inner}</a>`:`<div class="card soon">${inner}</div>`}).join('');
   app.innerHTML=`<section class="hero band"><div class="wrap"><div class="top"><span></span><button class="chip" data-back="1" data-bk="1">לא ${n}? החלפה</button></div>

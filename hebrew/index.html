@@ -41,7 +41,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .paper h2{font-family:"Frank Ruhl Libre",Rubik,serif;font-size:clamp(28px,5vw,40px);margin:0 0 14px;color:var(--p)}
 .text{font-family:"Frank Ruhl Libre",Rubik,serif;font-size:var(--fs,22px);line-height:1.85;max-width:70ch}
 .text p{margin:0 0 .8em}
-.lvl-noya .text{--fs:30px;line-height:2.1}
+.lvl-noya .text,.lvl-boy .text{--fs:30px;line-height:2.1}
+.text p.night,.night{font-weight:800;color:var(--p);text-align:center}
+.text p.night::after,.night::after{content:' 🌙'}
+.night.big{font-family:"Frank Ruhl Libre",Rubik,serif;font-size:30px;margin:4px 0 8px}
 .lvl-hodaya .text{--fs:21px}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 4px}
 .btn{min-height:50px;padding:10px 22px;border-radius:16px;font-weight:700;font-size:18px;background:#efe6fb;display:inline-flex;align-items:center;gap:8px}
@@ -93,7 +96,8 @@ let WHO=null;try{WHO=new URLSearchParams(location.search).get('who')||localStora
 if(!STORIES[WHO]){location.replace('../');throw 0}
 /* הקראת הסיפור כולו רק לנויה; הודיה וטליה נוגעות במילה קשה והיא מוקראת לבד */
 const RA=lomdotRA(WHO);
-const ME=KIDS[WHO].name,GR={noya:'א',talia:'ד',hodaya:'ו'}[WHO],LIST=STORIES[WHO];
+const ME=KIDS[WHO].name,GR={noya:'א',talia:'ד',hodaya:'ו',boy:'גן'}[WHO],LIST=STORIES[WHO],BOY=WHO==='boy';
+const NIGHT={noya:'לַיְלָה טוֹב, נוֹיָה!',boy:'לַיְלָה טוֹב, דָּוִד!'}[WHO]||('לילה טוב, '+ME+'!');
 const app=document.getElementById('app');document.body.className='lvl-'+WHO;
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -111,24 +115,29 @@ const mins=()=>Math.floor(get(TKEY(),0)/60);
 
 const hasTTS='speechSynthesis' in window;
 const heVoice=()=>hasTTS?speechSynthesis.getVoices().find(v=>/^he/i.test(v.lang)):null;
-function readAloud(){if(!hasTTS)return;try{speechSynthesis.cancel();const st=LIST[S.i];const parts=[st.t,...st.p];let k=0;
+let RG=0;
+/* דויד: המחשב מקריא עמוד אחרי עמוד, ועובר לבד לעמוד הבא */
+function readPage(){if(!hasTTS||!S||S.mode!=='read')return;try{speechSynthesis.cancel();const g=++RG,st=LIST[S.i],n=S.pages.length,a=S.pages[S.pg],b=S.pg+1<n?S.pages[S.pg+1]:units(st).length;
+  const parts=[...(S.pg===0?[st.t]:[]),...units(st).slice(a,b).map(x=>x.t)];let k=0;
+  const nx=()=>{if(g!==RG||!S||S.mode!=='read')return;if(k>=parts.length){if(S.pg<n-1)setTimeout(()=>{if(g===RG)open(S.i,S.pg+1)},700);return}const u=new SpeechSynthesisUtterance(parts[k++]);u.lang='he-IL';const v=heVoice();if(v)u.voice=v;u.rate=.8;u.onend=nx;speechSynthesis.speak(u)};nx()}catch(e){}}
+function readAloud(){if(!hasTTS)return;if(BOY)return readPage();try{speechSynthesis.cancel();const st=LIST[S.i];const parts=[st.t,...st.p,NIGHT];let k=0;
   const nx=()=>{if(k>=parts.length||!S||S.mode!=='read')return;const u=new SpeechSynthesisUtterance(parts[k++]);u.lang='he-IL';const v=heVoice();if(v)u.voice=v;u.rate=WHO==='noya'?.8:.9;u.onend=nx;speechSynthesis.speak(u)};nx()}catch(e){}}
-const stop=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const stop=()=>{RG++;try{speechSynthesis.cancel()}catch(e){}};
 
 function home(){
   stop();S=null;const m=mins(),pct=Math.min(100,Math.round(m/30*100));
-  app.innerHTML=`<section class="hero band"><div class="wrap"><div><a class="chip" href="../?who=${WHO}" data-bk="3">→ לכל המקצועות</a><h1>סיפורי צדיקים וצדיקות</h1><p>היי ${ME}! חצי שעה של קריאה לפני השינה. בוחרים סיפור, קוראים בנחת, ועונים על כמה שאלות.</p>
-  <div class="meter"><span class="moon">🌙</span><div class="bar"><i style="width:${pct}%"></i></div><span>קראת היום ${m} מתוך 30 דקות${m>=30?' – כל הכבוד!':''}</span></div></div>${kid(WHO,{cls:'wave'})}</div></section>
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div><a class="chip" href="../?who=${WHO}" data-bk="3">→ לכל המקצועות</a><h1>סיפורי צדיקים וצדיקות</h1><p>${BOY?'היי דויד! בוחרים סיפור, והמחשב מקריא לך אותו לפני השינה.':`היי ${ME}! חצי שעה של קריאה לפני השינה. בוחרים סיפור, קוראים בנחת, ועונים על כמה שאלות.`}</p>
+  <div class="meter"><span class="moon">🌙</span><div class="bar"><i style="width:${pct}%"></i></div><span>${BOY?'הקשבת':'קראת'} היום ${m} מתוך 30 דקות${m>=30?' – כל הכבוד!':''}</span></div></div>${kid(WHO,{cls:'wave'})}</div></section>
   <section class="band"><div class="wrap"><div class="grid">${LIST.map((s,i)=>`<button class="scard" data-open="${i}"><span class="ic">${s.ic}</span><span class="num">סיפור ${i+1} · ${s.about}</span><h3>${s.t}</h3><span class="st">${stars(prog[i]||0)}</span></button>`).join('')}</div>
-  <p class="foot">סיפורים לכיתה ${GR}'. הזמן נספר רק כשסיפור פתוח על המסך.</p></div></section>`;
+  <p class="foot">${BOY?'סיפורים קצרים להקשבה, לגן.':`סיפורים לכיתה ${GR}'.`} הזמן נספר רק כשסיפור פתוח על המסך.</p></div></section>`;
 }
 /* סיפור מחולק לעמודים: כל עמוד נכנס למסך אחד, בלי גלילה. מעבר בכפתורי קדימה ואחורה */
 /* יחידות קריאה: משפטים, כדי שכל עמוד יתמלא עד הסוף. משפטים מאותה פסקה מוצגים יחד */
 const UN=new Map();
-function units(st){if(UN.has(st))return UN.get(st);const u=[];st.p.forEach((x,pi)=>x.split(/(?<=[.!?:״”])\s+(?=\S)/).forEach(t=>u.push({pi,t})));UN.set(st,u);return u}
-const paras=us=>{let h='',cur=-1;us.forEach(u=>{if(u.pi!==cur){if(cur>=0)h+='</p>';h+='<p>';cur=u.pi}else h+=' ';h+=u.t});return h+(cur>=0?'</p>':'')};
+function units(st){if(UN.has(st))return UN.get(st);const u=[];st.p.forEach((x,pi)=>x.split(/(?<=[.!?:״”])\s+(?=\S)/).forEach(t=>u.push({pi,t})));u.push({pi:st.p.length,t:NIGHT,night:1});UN.set(st,u);return u}
+const paras=us=>{let h='',cur=-1;us.forEach(u=>{if(u.pi!==cur){if(cur>=0)h+='</p>';h+=u.night?'<p class="night">':'<p>';cur=u.pi}else h+=' ';h+=u.t});return h+(cur>=0?'</p>':'')};
 function page(st,a,b,pg,n,last){
-  const nav=`<div class="row pgrow">${pg>0?'<button class="btn" data-pgprev="1" data-bk="1">→ העמוד הקודם</button>':''}${lomdotProg(pg+1,n?n+st.q.length:0,'דף')}${last?'<button class="btn main" data-quiz="1" data-fwd="1">סיימתי לקרוא – לשאלות</button>':'<button class="btn sun" data-pgnext="1" data-fwd="1">העמוד הבא ←</button>'}</div>`;
+  const nav=`<div class="row pgrow">${pg>0?'<button class="btn" data-pgprev="1" data-bk="1">→ העמוד הקודם</button>':''}${lomdotProg(pg+1,n?n+st.q.length:0,'דף')}${last?`<button class="btn main" data-quiz="1" data-fwd="1">${st.q.length?'סיימתי לקרוא – לשאלות':'סיימנו! 🌙'}</button>`:'<button class="btn sun" data-pgnext="1" data-fwd="1">העמוד הבא ←</button>'}</div>`;
   app.innerHTML=`<section class="band story"><div class="wrap"><div class="top"><button class="back" data-home="1" data-bk="2">לכל הסיפורים</button><div class="tools">${RA?'<button class="tool" data-read="1">🔊 הקראה</button><button class="tool" data-stop="1">עצירה</button>':''}<button class="tool" data-fs="-1" aria-label="אותיות קטנות יותר">א-</button><button class="tool" data-fs="1" aria-label="אותיות גדולות יותר">א+</button></div></div>
   <article class="paper">${pg===0?`<div class="about">${st.ic} ${st.about}</div><h2>${st.t}</h2>`:`<div class="about">${st.ic} ${st.t}</div>`}<div class="text" style="font-size:calc(var(--fs,22px) + ${fs*2}px)">${paras(units(st).slice(a,b))}</div>
   ${last&&st.src?`<p class="src">מקור: ${st.src}</p>`:''}${nav}</article></div></section>`;
@@ -153,9 +162,10 @@ function open(i,pg){
   const n=S.pages.length,a=S.pages[S.pg],b=S.pg+1<n?S.pages[S.pg+1]:units(st).length;
   page(st,a,b,S.pg,n,S.pg===n-1);
   scrollTo(0,0);
+  if(BOY){stop();setTimeout(()=>{if(S&&S.mode==='read')readPage()},450)}
 }
 let rsz=0;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(S&&S.mode==='read'){const at=S.pages[S.pg];S.pages=null;open(S.i,0);const k=S.pages.findIndex((x,j)=>x<=at&&(j+1>=S.pages.length||S.pages[j+1]>at));if(k>0)open(S.i,k)}},250)});
-function quiz(){stop();S.mode='quiz';S.t0=S.t0||Date.now();S.q=0;S.ok=0;ask()}
+function quiz(){stop();if(!LIST[S.i].q.length){S.mode='done';return finish()}S.mode='quiz';S.t0=S.t0||Date.now();S.q=0;S.ok=0;ask()}
 function ask(){
   const st=LIST[S.i],q=st.q[S.q];S.miss=false;S.lock=false;
   const opts=shuffle(q[1].map((t,i)=>({t,ok:i===q[2]})));
@@ -164,10 +174,10 @@ function ask(){
   if(!RA)lomdotTapify(app.querySelector('.ask'));
 }
 function finish(){
-  const st=LIST[S.i],r=S.ok/st.q.length,n=r>=.99?3:r>=.6?2:1;prog[S.i]=Math.max(prog[S.i]||0,n);put(KEY,prog);
+  const st=LIST[S.i],nq=st.q.length,r=nq?S.ok/nq:1,n=r>=.99?3:r>=.6?2:1;prog[S.i]=Math.max(prog[S.i]||0,n);put(KEY,prog);
   const res=lomdotAward(WHO,r*100,{subj:'עברית',lesson:st.t,sec:(Date.now()-S.t0)/1000});
-  app.innerHTML=`<section class="band"><div class="wrap"><div class="stage">${kid(WHO,{cls:'cheer'}).replace('class="kid','style="height:160px;margin:0 auto" class="kid')}<p class="ask">סיימת את הסיפור "${st.t}"!</p><div class="stars">${'★'.repeat(n)}<s>${'★'.repeat(3-n)}</s></div>
-  <p class="count">${S.ok} מתוך ${st.q.length} תשובות נכונות בניסיון הראשון.</p>
+  app.innerHTML=`<section class="band"><div class="wrap"><div class="stage">${kid(WHO,{cls:'cheer'}).replace('class="kid','style="height:160px;margin:0 auto" class="kid')}<p class="ask">${nq?'סיימת את הסיפור':'הקשבת לסיפור'} "${st.t}"!</p><p class="night big">${NIGHT}</p><div class="stars">${'★'.repeat(n)}<s>${'★'.repeat(3-n)}</s></div>
+  ${nq?`<p class="count">${S.ok} מתוך ${nq} תשובות נכונות בניסיון הראשון.</p>`:''}
   <div class="row">${S.i+1<LIST.length?`<button class="btn sun" data-open="${S.i+1}" data-fwd="1">לסיפור הבא</button>`:''}<button class="btn" data-home="1" data-bk="2">לכל הסיפורים</button></div></div></div></section>`;
   lomdotCelebrate({who:WHO,name:ME,res,svg:kid(WHO,{cls:'cheer'})});
 }
