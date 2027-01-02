@@ -32,6 +32,18 @@ public class LockTaskPlugin extends Plugin {
         });
     }
 
+    /* לאורך או לרוחב: נשמר בטאבלט, ונשאר כך עד שבוחרים אחרת (portrait / landscape / auto) */
+    @PluginMethod
+    public void orient(PluginCall call) {
+        String m = call.getString("mode", "auto");
+        Activity a = getActivity();
+        a.getSharedPreferences("lomdot", Context.MODE_PRIVATE).edit().putString("orient", m).apply();
+        a.runOnUiThread(() -> {
+            if (a instanceof MainActivity) ((MainActivity) a).applyOrientation();
+            call.resolve();
+        });
+    }
+
     @PluginMethod
     public void status(PluginCall call) {
         ActivityManager am = (ActivityManager) getContext().getSystemService(Context.ACTIVITY_SERVICE);

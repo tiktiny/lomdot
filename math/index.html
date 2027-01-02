@@ -282,7 +282,7 @@ function q(){
 }
 function hint(){S.miss=true;document.getElementById('hn').textContent=S.t.hint}
 function react(type,msg){const k=document.getElementById('tk'),b=document.getElementById('bub');if(k){k.classList.remove('cheer','think');void k.getBoundingClientRect();k.classList.add(type)}if(b)b.textContent=msg}
-function good(){if(S.lock)return;S.lock=true;if(!S.miss)S.ok++;const m=pick(PRAISE);const f=document.getElementById('fb');f.className='fb good';f.textContent=m;react('cheer',m);setTimeout(next,1500)}
+function good(){if(S.lock)return;S.lock=true;lomdotProgDone();if(!S.miss)S.ok++;const m=pick(PRAISE);const f=document.getElementById('fb');f.className='fb good';f.textContent=m;react('cheer',m);setTimeout(next,1500)}
 function bad(m){S.miss=true;const f=document.getElementById('fb');f.className='fb bad';f.textContent=m||'כמעט! נסי שוב';react('think','לא נורא, עוד ניסיון!')}
 const val=id=>{const e=document.getElementById(id);return e&&e.value.trim()!==''?+e.value.trim().replace(',','.'):NaN};
 function check(){

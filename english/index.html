@@ -307,7 +307,7 @@ function drawBuild(){
 }
 function good(msg){
   if(S.lock)return;S.lock=true;
-  if(!S.miss)S.ok++;
+  lomdotProgDone();if(!S.miss)S.ok++;
   const P=praise(),m=msg||P[Math.floor(Math.random()*P.length)];
   const fb=document.getElementById('fb');if(fb){fb.className='fb good';fb.textContent=m}
   react('cheer',m);

@@ -167,7 +167,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button,[data-again]')
   if(d.next){const n=LANGS[S.li].sets[S.si].items.length;S.i=(S.i+1)%n;return drawLearn()}
   if(d.prev){const n=LANGS[S.li].sets[S.si].items.length;S.i=(S.i-1+n)%n;return drawLearn()}
   if(d.pick!==undefined){if(S.lock)return;const L=LANGS[S.li];
-    if(d.pick==='1'){S.lock=true;if(!S.miss)S.ok++;b.classList.add('good');const k=document.getElementById('dk');if(k)k.classList.add('cheer');stop();say(L.bravo,L.tts);
+    if(d.pick==='1'){S.lock=true;lomdotProgDone();if(!S.miss)S.ok++;b.classList.add('good');const k=document.getElementById('dk');if(k)k.classList.add('cheer');stop();say(L.bravo,L.tts);
       setTimeout(()=>{S.q++;S.q<S.order.length?nextQ():finish()},1400)}
     else{S.miss=true;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');stop();say(S.it.say,L.tts)}}
 });

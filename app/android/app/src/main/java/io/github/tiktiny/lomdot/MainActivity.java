@@ -36,8 +36,7 @@ public class MainActivity extends BridgeActivity {
         return am != null && am.getLockTaskModeState() != ActivityManager.LOCK_TASK_MODE_NONE;
     }
 
-    /* מצב ילדים: מסך מלא בלי שורות המערכת, ותמיד לאורך.
-       מצב רגיל: השורות מוצגות והמסך מסתובב כרגיל. */
+    /* מצב ילדים: מסך מלא בלי שורות המערכת. מצב רגיל: השורות מוצגות. */
     void applyKidsMode(boolean kids) {
         WindowInsetsControllerCompat c =
                 WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
@@ -45,11 +44,20 @@ public class MainActivity extends BridgeActivity {
             WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
             c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             c.hide(WindowInsetsCompat.Type.systemBars());
-            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         } else {
             WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
             c.show(WindowInsetsCompat.Type.systemBars());
-            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         }
+        applyOrientation(kids);
+    }
+
+    void applyOrientation() { applyOrientation(isLocked()); }
+
+    /* הכיוון שסבא בחר נשמר ונשאר; אם לא בחר – במצב ילדים לאורך, ובמצב רגיל מסתובב */
+    void applyOrientation(boolean kids) {
+        String m = getSharedPreferences("lomdot", Context.MODE_PRIVATE).getString("orient", "");
+        if ("landscape".equals(m)) setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        else if ("portrait".equals(m)) setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
+        else setRequestedOrientation(kids ? ActivityInfo.SCREEN_ORIENTATION_PORTRAIT : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
     }
 }

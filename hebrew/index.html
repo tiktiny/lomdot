@@ -192,7 +192,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
   if(d.quiz)return quiz();
   if(d.back){const k=S.pages?S.pages.length-1:0;S.mode='read';return open(S.i,k)}
   if(d.pick!==undefined){if(S.lock)return;const fb=document.getElementById('fb');
-    if(d.pick==='1'){S.lock=true;if(!S.miss)S.ok++;b.classList.add('good');fb.className='fb good';fb.textContent=['כל הכבוד!','נכון מאוד!','מצוין!'][S.q%3];
+    if(d.pick==='1'){S.lock=true;lomdotProgDone();if(!S.miss)S.ok++;b.classList.add('good');fb.className='fb good';fb.textContent=['כל הכבוד!','נכון מאוד!','מצוין!'][S.q%3];
       setTimeout(()=>{S.q++;S.q<LIST[S.i].q.length?ask():finish()},1200)}
     else{S.miss=true;b.classList.add('bad');b.disabled=true;fb.className='fb bad';fb.textContent='לא בדיוק. אפשר לחזור לסיפור ולבדוק.'}}
 });
