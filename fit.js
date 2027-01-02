@@ -18,11 +18,13 @@ background:#2c6fe0;color:#fff;box-shadow:0 4px 0 #1b4fa8;display:inline-flex;ali
 .lnav button.bk{background:#e7eef9;color:#1b2440;box-shadow:0 4px 0 #c5d3ea}
 .lnav button:disabled{opacity:.28;cursor:default;box-shadow:none}
 .lnav button .ar{font-size:28px;line-height:1}
-@media(max-width:480px){.lnav button{min-width:110px;font-size:18px}}`;
+.lnav .ver{font:500 13px/1.35 Rubik,Arial,sans-serif;color:#6b7590;text-align:center;white-space:nowrap}
+@media(max-width:480px){.lnav button{min-width:96px;padding:0 12px;font-size:17px}.lnav .ver{font-size:11px}}`;
 document.head.appendChild(st);
 
 const nav=document.createElement('nav');nav.className='lnav';nav.setAttribute('aria-label','ניווט');
-nav.innerHTML='<button class="bk" type="button" data-nav="bk"><span class="ar">→</span>אחורה</button><button class="fw" type="button" data-nav="fw">קדימה<span class="ar">←</span></button>';
+const V=window.LOMDOT_VER;
+nav.innerHTML='<button class="bk" type="button" data-nav="bk"><span class="ar">→</span>אחורה</button>'+(V?`<span class="ver">גרסה ${V.n}<br>עודכנה ${V.date} ${V.time}</span>`:'')+'<button class="fw" type="button" data-nav="fw">קדימה<span class="ar">←</span></button>';
 const root=()=>{const p=location.pathname;return /\/(english|hebrew|math|abc)\/?[^/]*$/.test(p)?'../':'./'};
 const who=()=>{try{return new URLSearchParams(location.search).get('who')||localStorage.getItem('lomdot-who')||''}catch(e){return''}};
 const vis=el=>el&&el.offsetParent!==null&&!el.disabled;
